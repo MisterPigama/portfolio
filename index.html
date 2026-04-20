@@ -1,0 +1,2777 @@
+<!DOCTYPE html>
+<html lang="ru" data-lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Маргарита Футикова — Product Manager / Product Owner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Coluna';
+  src: url('https://fonts.cdnfonts.com/css/coluna') format('truetype');
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --purple-deep:   #0d0d1a;
+  --purple-bg:     #111128;
+  --violet:        #6366f1;
+  --violet-light:  #7c74f0;
+  --violet-soft:   #a5a0f8;
+  --light-bg:      #f8f7f4;
+  --light-card:    #ffffff;
+  --light-border:  #e8e4de;
+  --light-ink:     #1a1814;
+  --light-mid:     #4a4744;
+  --light-soft:    #9a9591;
+  --radius:        12px;
+  --header-h:      72px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 400;
+  background: var(--light-bg);
+  color: var(--light-ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════
+   HEADER
+══════════════════════════════ */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 300;
+  height: var(--header-h);
+  background: rgba(13,13,26,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(1.5rem, 5vw, 5rem);
+  gap: 2rem;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  gap: 2rem;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.header-avatar {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--violet), var(--violet-light));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.header-avatar svg { width: 20px; height: 20px; fill: #fff; }
+
+/* Header name — violet with hover/active on the div itself */
+.header-name {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.header-name strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: #6366f1;
+  letter-spacing: 0.01em;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  transition: color 0.15s;
+}
+
+.header-name:hover strong { color: #a5a0f8; }
+.header-name:active strong { color: #f8f7f4; }
+
+.header-name span {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.06em;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Nav fills remaining space */
+.header-nav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  list-style: none;
+}
+
+.header-nav li a {
+  display: block;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: color 0.2s, background 0.2s;
+  white-space: nowrap;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.header-nav li a:hover,
+.header-nav li a.active {
+  color: #fff;
+  background: rgba(255,255,255,0.08);
+}
+
+.header-nav li a.active {
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.lang-btn {
+  margin-left: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.55);
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.lang-btn:hover { color: #fff; border-color: rgba(255,255,255,0.35); }
+
+/* Burger — mobile only */
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  margin-left: auto;
+}
+
+.burger span {
+  display: block;
+  width: 22px; height: 2px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* Mobile dropdown — inside header overlay */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: var(--header-h);
+  left: 0; right: 0;
+  background: rgba(13,13,26,0.98);
+  backdrop-filter: blur(20px);
+  padding: 1rem 1.5rem 1.5rem;
+  z-index: 299;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobile-nav.open { display: flex; }
+
+.mobile-nav a {
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.2s;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.mobile-nav a:hover { background: rgba(255,255,255,0.06); color: #fff; }
+
+.mobile-nav .lang-btn {
+  align-self: flex-start;
+  margin-left: 14px;
+  margin-top: 4px;
+}
+
+/* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+.hero {
+  min-height: 100svh;
+  background: var(--purple-bg);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(var(--header-h) + 60px) clamp(1.5rem, 6vw, 6rem) 80px;
+  overflow: hidden;
+  /* center content on wide screens */
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(99,102,241,0.18) 0%, transparent 70%);
+  bottom: -150px; right: -150px;
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(124,116,240,0.1) 0%, transparent 70%);
+  top: 80px; left: -100px;
+  pointer-events: none;
+}
+
+.hero-texture {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.hero-eyebrow {
+  font-size: clamp(10px, 1.5vw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--violet);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 32px; height: 1px;
+  background: var(--violet);
+  flex-shrink: 0;
+}
+
+h1 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(28px, 5.5vw, 68px);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+/* Hero h1 specifically — full width fluid scaling */
+.hero h1[data-ru] {
+  font-size: clamp(24px, 5.2vw, 120px);
+  width: 100%;
+  line-height: 1.05;
+}
+
+.hero h1[data-en] {
+  font-size: 30px;
+  width: 100%;
+  line-height: 1.2;
+}
+
+/* Footer inner max-width */
+.footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.hero-subtitle {
+  font-size: clamp(13px, 1.8vw, 17px);
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 1rem;
+  letter-spacing: 0.01em;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 2.5rem;
+}
+
+.hero-tag {
+  font-size: clamp(12px, 1.3vw, 14px);
+  color: rgba(255,255,255,0.65);
+  padding: 7px 15px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 100px;
+  background: rgba(255,255,255,0.04);
+  cursor: default;
+  transition: all 0.2s;
+}
+
+.hero-tag:hover {
+  border-color: rgba(99,102,241,0.5);
+  color: #fff;
+  background: rgba(99,102,241,0.1);
+}
+
+/* Achievement cards grid */
+.hero-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 2.5rem;
+}
+
+.hero-card {
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: var(--radius);
+  padding: clamp(16px, 2vw, 22px) clamp(16px, 2vw, 20px);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: background 0.25s, border-color 0.25s;
+  cursor: default;
+}
+
+.hero-card:hover {
+  background: rgba(99,102,241,0.09);
+  border-color: rgba(99,102,241,0.28);
+}
+
+.hero-card-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--violet);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.hero-card p {
+  font-size: clamp(13px, 1.5vw, 15px);
+  color: rgba(255,255,255,0.78);
+  line-height: 1.6;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 12px 26px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.btn-primary {
+  background: var(--violet);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--violet-light);
+  box-shadow: 0 4px 20px rgba(99,102,241,0.35);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: rgba(255,255,255,0.7);
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  border-color: rgba(255,255,255,0.35);
+}
+
+/* ══════════════════════════════
+   LIGHT SECTION COMMON
+══════════════════════════════ */
+.section {
+  padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 6vw, 6rem);
+  background: var(--light-bg);
+}
+
+.section-alt { background: var(--light-card); }
+
+.section-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.section-rule {
+  flex: 1;
+  min-width: 40px;
+  height: 1px;
+  background: var(--light-border);
+}
+
+h2 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(20px, 3vw, 36px);
+  font-weight: 700;
+  color: var(--light-ink);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* ══════════════════════════════
+   ABOUT
+══════════════════════════════ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.about-text p {
+  font-size: clamp(14px, 1.6vw, 16px);
+  color: var(--light-mid);
+  margin-bottom: 1.25rem;
+  line-height: 1.8;
+}
+
+.about-text p strong { color: var(--light-ink); font-weight: 600; }
+
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.about-stat {
+  background: var(--light-bg);
+  border: 1px solid var(--light-border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-stat::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--violet), var(--violet-soft));
+}
+
+.stat-num {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(24px, 2.8vw, 36px);
+  font-weight: 700;
+  color: var(--violet);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--light-soft);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ══════════════════════════════
+   COMPETENCIES
+══════════════════════════════ */
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* comp-grid 2x2 */
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.comp-card {
+  background: var(--light-card);
+  border: 1px solid var(--light-border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  /* ensure all cards stretch to equal height within their row */
+  align-self: stretch;
+}
+
+.comp-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--violet), var(--violet-soft));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+
+.comp-card:hover {
+  border-color: rgba(99,102,241,0.25);
+  box-shadow: 0 8px 32px rgba(99,102,241,0.08);
+  transform: translateY(-3px);
+}
+
+.comp-card:hover::after { transform: scaleX(1); }
+
+.comp-icon {
+  width: 40px; height: 40px;
+  background: rgba(99,102,241,0.08);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+}
+
+.comp-title {
+  font-size: clamp(14px, 1.6vw, 16px);
+  font-weight: 700;
+  color: var(--light-ink);
+  margin-bottom: 0.6rem;
+  line-height: 1.3;
+}
+
+.comp-desc {
+  font-size: clamp(13px, 1.4vw, 15px);
+  color: var(--light-mid);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+.comp-cases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--light-border);
+}
+
+.comp-case-btn {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--violet);
+  background: rgba(99,102,241,0.07);
+  border: 1px solid rgba(99,102,241,0.18);
+  border-radius: 6px;
+  padding: 4px 12px;
+  text-decoration: none;
+  transition: all 0.18s;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.comp-case-btn:hover {
+  background: rgba(99,102,241,0.15);
+  border-color: rgba(99,102,241,0.4);
+}
+
+/* ══════════════════════════════
+   ACCORDION CASES
+══════════════════════════════ */
+.cases-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.acc-item {
+  border: 1px solid var(--light-border);
+  border-radius: var(--radius);
+  background: var(--light-card);
+  overflow: hidden;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.acc-item.open {
+  border-color: rgba(99,102,241,0.3);
+  box-shadow: 0 6px 28px rgba(99,102,241,0.07);
+}
+
+.acc-header {
+  display: grid;
+  grid-template-columns: 52px 1fr auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+
+.acc-header:hover { background: rgba(99,102,241,0.025); }
+
+.acc-num {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(99,102,241,0.25);
+  line-height: 1;
+  text-align: right;
+}
+
+.acc-title {
+  font-size: clamp(14px, 1.6vw, 16px);
+  font-weight: 600;
+  color: var(--light-ink);
+  line-height: 1.3;
+}
+
+.acc-metric-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 70px;
+}
+
+.acc-metric-val {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--violet);
+  line-height: 1;
+}
+
+.acc-metric-lbl {
+  font-size: 10px;
+  color: var(--light-soft);
+  font-weight: 500;
+  text-align: right;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+.acc-chevron {
+  width: 28px; height: 28px;
+  background: rgba(99,102,241,0.07);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.3s, background 0.2s;
+  font-size: 11px;
+  color: var(--violet);
+}
+
+.acc-item.open .acc-chevron {
+  transform: rotate(180deg);
+  background: rgba(99,102,241,0.15);
+}
+
+.acc-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+.acc-item.open .acc-body { grid-template-rows: 1fr; }
+
+.acc-inner { overflow: hidden; }
+
+.acc-content {
+  padding: 0 1.5rem 1.5rem 5rem;
+  border-top: 1px solid var(--light-border);
+}
+
+.acc-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--violet);
+  background: rgba(99,102,241,0.08);
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin: 1rem 0 1rem;
+}
+
+/* ══════════════════════════════
+   STAR LIST — 2-column table
+══════════════════════════════ */
+.star-list {
+  list-style: none;
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0.6rem;
+  padding: 0;
+  margin: 0;
+}
+
+.star-list li {
+  display: table-row;
+  font-size: clamp(13px, 1.4vw, 15px);
+  color: var(--light-mid);
+  line-height: 1.7;
+}
+
+.star-list li::before {
+  content: attr(data-label);
+  display: table-cell;
+  font-size: inherit;
+  font-weight: 700;
+  color: var(--violet);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  padding-right: 1.25rem;
+  vertical-align: top;
+  padding-top: 0.05em;
+  width: 1.5rem;
+}
+
+/* Explicit second cell for S and T rows */
+.star-cell {
+  display: table-cell;
+  vertical-align: top;
+  font-size: clamp(13px, 1.4vw, 15px);
+  color: var(--light-mid);
+  line-height: 1.7;
+}
+
+/* Nested bullet list inside A/R items */
+.bullet-list {
+  display: table-cell;
+  vertical-align: top;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.bullet-list li {
+  display: block;
+  font-size: clamp(13px, 1.4vw, 15px);
+  color: var(--light-mid);
+  line-height: 1.7;
+  padding-left: 1rem;
+  position: relative;
+  margin-bottom: 0.3rem;
+}
+
+.bullet-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--violet);
+  font-weight: 700;
+  font-size: inherit;
+}
+
+.bullet-list li:last-child { margin-bottom: 0; }
+
+/* (header-name styles defined above) */
+
+/* ══════════════════════════════
+   VALUE
+══════════════════════════════ */
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+/* ══════════════════════════════
+   VALUE CARD — base styles
+══════════════════════════════ */
+.value-card {
+  border: 1px solid var(--light-border);
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background: var(--light-bg);
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.value-card:hover {
+  background: var(--light-card);
+  border-color: rgba(99,102,241,0.15);
+  box-shadow: 0 4px 20px rgba(99,102,241,0.06);
+}
+
+/* Canvas overlay for comet */
+.value-card canvas.comet-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  border-radius: var(--radius);
+}
+
+.value-num {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--violet);
+  background: rgba(99,102,241,0.08);
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.value-title {
+  font-size: clamp(14px, 1.6vw, 16px);
+  font-weight: 600;
+  color: var(--light-ink);
+  margin-bottom: 0.4rem;
+  line-height: 1.3;
+}
+
+.value-text {
+  font-size: clamp(13px, 1.4vw, 15px);
+  color: var(--light-mid);
+  line-height: 1.7;
+}
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer {
+  background: var(--purple-deep);
+  padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 6vw, 6rem);
+}
+
+.footer-left {}
+
+.footer-role {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.01em;
+  margin-bottom: 3px;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.footer-name {
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2.5vw, 28px);
+  flex-wrap: wrap;
+}
+
+.footer-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  text-decoration: none;
+  transition: color 0.2s;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.footer-link:hover { color: #fff; }
+
+.footer-link svg {
+  width: 16px; height: 16px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.footer-copy {
+  font-size: 11px;
+  color: rgba(255,255,255,0.2);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  margin-top: 1rem;
+  width: 100%;
+}
+
+/* ══════════════════════════════
+   CUSTOM CURSOR on hero cards
+══════════════════════════════ */
+.hero-cards {
+  cursor: none;
+  /* clip children so cursor circle is masked at card edges */
+}
+
+/* Each card needs overflow:hidden + cursor:none for clipping */
+.hero-card {
+  overflow: hidden;
+  cursor: none;
+  position: relative;
+}
+
+/* The glow follows the mouse inside each card, clipped by overflow:hidden */
+.hero-card::before {
+  content: '';
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 55%, rgba(255,255,255,0.88) 100%);
+  pointer-events: none;
+  left: var(--mx, -200px);
+  top:  var(--my, -200px);
+  transform: translate(-50%, -50%);
+  opacity: var(--glow-op, 0);
+  transition: opacity 0.18s;
+  z-index: 10;
+  will-change: left, top;
+}
+
+/* Fix btn hover — no lift, only colour */
+.btn-primary:hover {
+  background: var(--violet-light);
+  box-shadow: none;
+  transform: none;
+}
+
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  border-color: rgba(255,255,255,0.35);
+  transform: none;
+}
+
+.comp-case-btn:hover {
+  background: rgba(99,102,241,0.18);
+  border-color: rgba(99,102,241,0.45);
+  transform: none;
+}
+
+/* FAB — round */
+.scroll-fab {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scroll-btn {
+  width: 52px; height: 52px;
+  background: var(--violet);
+  border: none;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(99,102,241,0.35);
+}
+
+.scroll-btn:hover {
+  background: var(--violet-light);
+  transform: none;
+  box-shadow: 0 4px 16px rgba(99,102,241,0.35);
+}
+
+.scroll-btn svg { width: 36px; height: 36px; fill: #fff; }
+
+/* ══════════════════════════════
+   ANIMATIONS
+══════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow { animation: fadeUp 0.6s ease 0.1s both; }
+h1            { animation: fadeUp 0.6s ease 0.2s both; }
+.hero-subtitle{ animation: fadeUp 0.6s ease 0.3s both; }
+.hero-tags    { animation: fadeUp 0.6s ease 0.35s both; }
+.hero-cards   { animation: fadeUp 0.6s ease 0.45s both; }
+.hero-btns    { animation: fadeUp 0.6s ease 0.55s both; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ══════════════════════════════
+   I18N — hide/show per lang
+══════════════════════════════ */
+[data-ru], [data-en] { display: none; }
+html[data-lang="ru"] [data-ru] { display: revert; }
+html[data-lang="en"] [data-en] { display: revert; }
+
+/* For inline elements (spans etc.) */
+span[data-ru], span[data-en],
+a[data-ru], a[data-en] { display: inline; }
+html[data-lang="ru"] span[data-en],
+html[data-lang="ru"] a[data-en] { display: none; }
+html[data-lang="en"] span[data-ru],
+html[data-lang="en"] a[data-ru] { display: none; }
+
+/* For li items — keep table-row display from .star-list li */
+li[data-ru], li[data-en] { display: table-row; }
+html[data-lang="ru"] li[data-en] { display: none; }
+html[data-lang="en"] li[data-ru] { display: none; }
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media (max-width: 900px) {
+  .hero-cards  { grid-template-columns: 1fr 1fr; }
+  .comp-grid   { grid-template-columns: 1fr 1fr; }
+  .comp-card:last-child { grid-column: auto; }
+  .about-grid  { grid-template-columns: 1fr; }
+  .value-grid  { grid-template-columns: 1fr 1fr; }
+  .acc-metric-preview { display: none; }
+  .acc-header { grid-template-columns: 40px 1fr auto; }
+}
+
+@media (max-width: 700px) {
+  :root { --header-h: 64px; }
+  .header-nav { display: none; }
+  .lang-btn   { display: none; }
+  .burger     { display: flex; }
+
+  .hero-cards { grid-template-columns: 1fr; }
+  .comp-grid  { grid-template-columns: 1fr; }
+  .comp-card:last-child { grid-column: auto; }
+  .about-stats { grid-template-columns: 1fr 1fr; }
+  .value-grid  { grid-template-columns: 1fr; }
+  .acc-content { padding: 0 1rem 1.25rem 1rem; }
+  .acc-num { font-size: 11px; }
+
+  footer { flex-direction: column; align-items: flex-start; }
+  .footer-links { flex-direction: column; gap: 12px; }
+
+  .scroll-fab { bottom: 20px; right: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header id="main-header">
+  <div class="header-inner">
+    <a href="#home" class="header-brand">
+      <div class="header-avatar">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+        </svg>
+      </div>
+      <div class="header-name">
+        <strong data-ru>Маргарита Футикова</strong><strong data-en>Margarita Futikova</strong>
+        <span>Portfolio</span>
+      </div>
+    </a>
+
+    <ul class="header-nav" id="header-nav">
+      <li><a href="#about"        data-ru>О себе</a>        <a href="#about"        data-en>About</a></li>
+      <li><a href="#competencies" data-ru>Компетенции</a>   <a href="#competencies" data-en>Skills</a></li>
+      <li><a href="#cases"        data-ru>Кейсы</a>         <a href="#cases"        data-en>Cases</a></li>
+      <li><a href="#value"        data-ru>Моя ценность</a>  <a href="#value"        data-en>My value</a></li>
+    </ul>
+
+    <button class="lang-btn" id="lang-toggle" onclick="toggleLang()">EN</button>
+
+    <div class="burger" id="burger" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile nav dropdown -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#about"        onclick="closeMobileMenu()" data-ru>О себе</a>
+  <a href="#about"        onclick="closeMobileMenu()" data-en>About</a>
+  <a href="#competencies" onclick="closeMobileMenu()" data-ru>Компетенции</a>
+  <a href="#competencies" onclick="closeMobileMenu()" data-en>Skills</a>
+  <a href="#cases"        onclick="closeMobileMenu()" data-ru>Кейсы</a>
+  <a href="#cases"        onclick="closeMobileMenu()" data-en>Cases</a>
+  <a href="#value"        onclick="closeMobileMenu()" data-ru>Моя ценность</a>
+  <a href="#value"        onclick="closeMobileMenu()" data-en>My value</a>
+  <button class="lang-btn" onclick="toggleLang(); closeMobileMenu();" style="margin-left:0; align-self:flex-start; margin-top:8px;" id="mobile-lang-btn">EN</button>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <div class="hero-texture"></div>
+  <div class="hero-content">
+
+    <p class="hero-eyebrow">
+      <span data-ru>Product Manager / Product Owner</span>
+      <span data-en>Product Manager / Product Owner</span>
+    </p>
+
+    <h1 data-ru>Менеджер программно-аппаратных решений:<br>Software + Hardware + Mobile</h1>
+    <h1 data-en>Hardware-Software Solutions Manager</h1>
+
+    <p class="hero-subtitle">
+      <span data-ru>Product Manager · Product Owner · Программно-аппаратные решения: Software + Hardware + Mobile</span>
+      <span data-en>Product Manager · Product Owner · Hardware-Software Solutions: Software + Hardware + Mobile</span>
+    </p>
+
+    <div class="hero-tags">
+      <span class="hero-tag" data-ru>Управление жизненным циклом продукта</span>
+      <span class="hero-tag" data-en>Product lifecycle management</span>
+      <span class="hero-tag" data-ru>Стратегическое планирование</span>
+      <span class="hero-tag" data-en>Strategic planning</span>
+      <span class="hero-tag" data-ru>Оптимизация бизнес-процессов</span>
+      <span class="hero-tag" data-en>Business process optimization</span>
+      <span class="hero-tag" data-ru>People Management</span>
+      <span class="hero-tag" data-en>People Management</span>
+      <span class="hero-tag" data-ru>Управление знаниями и методологией</span>
+      <span class="hero-tag" data-en>Knowledge & methodology management</span>
+    </div>
+
+    <div class="hero-cards">
+      <div class="hero-card">
+        <div class="hero-card-dot"></div>
+        <p data-ru>Описала и сопроводила более 20 крупных фич и 2 домена</p>
+        <p data-en>Described and delivered 20+ major features and 2 new product domains</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-dot"></div>
+        <p data-ru>Сократила стоимость разработки на 30% за счёт оптимизации процессов</p>
+        <p data-en>Reduced development costs by 30% through process optimization</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-dot"></div>
+        <p data-ru>Сократила сроки внедрения до 1–3 мес.</p>
+        <p data-en>Cut deployment timelines to 1–3 months</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-dot"></div>
+        <p data-ru>Разработала стандарты проектного управления</p>
+        <p data-en>Built project management standards from scratch</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-dot"></div>
+        <p data-ru>Разработала матрицу оценки стоимости внедрения</p>
+        <p data-en>Developed implementation cost estimation matrix</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-dot"></div>
+        <p data-ru>Внедрила стандарты оценки сотрудников</p>
+        <p data-en>Implemented employee assessment standards</p>
+      </div>
+    </div>
+
+    <div class="hero-btns">
+      <a href="#competencies" class="btn btn-primary" data-ru>Компетенции</a>
+      <a href="#competencies" class="btn btn-primary" data-en>Skills</a>
+      <a href="#cases" class="btn btn-ghost" data-ru>Кейсы</a>
+      <a href="#cases" class="btn btn-ghost" data-en>Cases</a>
+    </div>
+
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section class="section section-alt" id="about">
+  <div class="section-inner">
+  <div class="section-header reveal">
+    
+    <h2 data-ru>Руководитель, который переводит бизнес-стратегию на язык чётких процессов и работающих продуктов</h2>
+    <h2 data-en>A leader who translates business strategy into clear processes and working products</h2>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p data-ru>Специализируюсь на выводе технологических продуктов из состояния неопределённости к операционной прозрачности. Обладаю экспертизой в отладке взаимодействия между разработчиками ПО, аппаратной части (RFID/IoT) и бизнес-функциями (продажи, финансы, административный блок) с этапа «ноль».</p>
+      <p data-en>I specialize in bringing technology products from a state of ambiguity to operational transparency. I have expertise in aligning software developers, hardware (RFID/IoT) and business functions (sales, finance, admin) from a zero stage.</p>
+      <p data-ru>Вместо тушения пожаров я перестраиваю архитектуру управления: ставлю на рельсы циклы выпуска релизов, внедряю системы контроля ресурсов и модульные матрицы стоимости. Такой системный подход позволяет не просто стабилизировать внутренние процессы, но и выводить продукт в лидеры отрасли, трансформируя нишевые проекты в тиражируемые решения, признанные на государственном уровне.</p>
+      <p data-en>Instead of firefighting, I rebuild management architecture: put release cycles on track, implement resource control systems and modular cost matrices. This systemic approach not only stabilizes internal processes, but brings the product to industry leadership — transforming niche projects into scalable solutions recognized at the government level (Ministry of Industry).</p>
+    </div>
+
+    <div class="about-stats reveal">
+      <div class="about-stat">
+        <div class="stat-num">20+</div>
+        <div class="stat-label" data-ru>крупных фич описано и сопровождено</div>
+        <div class="stat-label" data-en>major features delivered</div>
+      </div>
+      <div class="about-stat">
+        <div class="stat-num">−30%</div>
+        <div class="stat-label" data-ru>стоимость разработки за счёт оптимизации</div>
+        <div class="stat-label" data-en>dev cost via process optimization</div>
+      </div>
+      <div class="about-stat">
+        <div class="stat-num">2</div>
+        <div class="stat-label" data-ru>новых домена для оптимизации ремонтных работ на АЭС</div>
+        <div class="stat-label" data-en>new product domains launched</div>
+      </div>
+      <div class="about-stat">
+        <div class="stat-num">3‑в‑1</div>
+        <div class="stat-label" data-ru>Software · Hardware · Mobile</div>
+        <div class="stat-label" data-en>Software · Hardware · Mobile</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══ COMPETENCIES ══ -->
+<section class="section" id="competencies">
+  <div class="section-inner">
+  <div class="section-header reveal">
+    
+    <h2 data-ru>Подтверждённые навыки</h2>
+    <h2 data-en>Proven competencies</h2>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="comp-grid">
+
+    <div class="comp-card reveal">
+      <div class="comp-icon">🚀</div>
+      <p class="comp-title">Product Strategy &amp; Market Validation</p>
+      <p class="comp-desc" data-ru>Стратегическое планирование, GR-валидация и быстрый вывод новых продуктов на рынок.</p>
+      <p class="comp-desc" data-en>Strategic planning, GR validation and rapid new product market entry.</p>
+      <div class="comp-cases">
+        <a href="#case-2" class="comp-case-btn" onclick="openCase('case-2');return false;" data-ru>Кейс 2. GR-валидация и сертификация</a>
+        <a href="#case-2" class="comp-case-btn" onclick="openCase('case-2');return false;" data-en>Case 2. GR validation &amp; certification</a>
+        <a href="#case-13" class="comp-case-btn" onclick="openCase('case-13');return false;" data-ru>Кейс 13. Запуск нового продуктового домена</a>
+        <a href="#case-13" class="comp-case-btn" onclick="openCase('case-13');return false;" data-en>Case 13. New product domain launch</a>
+        <a href="#case-14" class="comp-case-btn" onclick="openCase('case-14');return false;" data-ru>Кейс 14. Поэтапный запуск MVP</a>
+        <a href="#case-14" class="comp-case-btn" onclick="openCase('case-14');return false;" data-en>Case 14. Staged MVP launch</a>
+        <a href="#case-16" class="comp-case-btn" onclick="openCase('case-16');return false;" data-ru>Кейс 16. Ресурсное планирование (JTBD)</a>
+        <a href="#case-16" class="comp-case-btn" onclick="openCase('case-16');return false;" data-en>Case 16. Resource planning (JTBD)</a>
+        <a href="#case-19" class="comp-case-btn" onclick="openCase('case-19');return false;" data-ru>Кейс 19. Экспресс-прототипирование</a>
+        <a href="#case-19" class="comp-case-btn" onclick="openCase('case-19');return false;" data-en>Case 19. Express prototyping</a>
+      </div>
+    </div>
+
+    <div class="comp-card reveal">
+      <div class="comp-icon">⚙️</div>
+      <p class="comp-title">Engineering Management &amp; Process Design</p>
+      <p class="comp-desc" data-ru>Проектирование SDLC, реструктуризация архитектуры и синхронизация команд.</p>
+      <p class="comp-desc" data-en>SDLC design, architecture restructuring and team synchronization.</p>
+      <div class="comp-cases">
+        <a href="#case-1" class="comp-case-btn" onclick="openCase('case-1');return false;" data-ru>Кейс 1. Реструктуризация монолита</a>
+        <a href="#case-1" class="comp-case-btn" onclick="openCase('case-1');return false;" data-en>Case 1. Monolith restructuring</a>
+        <a href="#case-7" class="comp-case-btn" onclick="openCase('case-7');return false;" data-ru>Кейс 7. Сквозной мониторинг дорожной карты</a>
+        <a href="#case-7" class="comp-case-btn" onclick="openCase('case-7');return false;" data-en>Case 7. Roadmap monitoring</a>
+        <a href="#case-8" class="comp-case-btn" onclick="openCase('case-8');return false;" data-ru>Кейс 8. Построение SDLC с нуля</a>
+        <a href="#case-8" class="comp-case-btn" onclick="openCase('case-8');return false;" data-en>Case 8. SDLC from scratch</a>
+        <a href="#case-10" class="comp-case-btn" onclick="openCase('case-10');return false;" data-ru>Кейс 10. Управление сопротивлением</a>
+        <a href="#case-10" class="comp-case-btn" onclick="openCase('case-10');return false;" data-en>Case 10. Resistance management</a>
+        <a href="#case-18" class="comp-case-btn" onclick="openCase('case-18');return false;" data-ru>Кейс 18. Спасение демонстрации (Workaround)</a>
+        <a href="#case-18" class="comp-case-btn" onclick="openCase('case-18');return false;" data-en>Case 18. Demo rescue (Workaround)</a>
+      </div>
+    </div>
+
+    <div class="comp-card reveal">
+      <div class="comp-icon">👥</div>
+      <p class="comp-title">High-Stakes Leadership &amp; Human Capital</p>
+      <p class="comp-desc" data-ru>Развитие талантов, менторство и сохранение устойчивости команды.</p>
+      <p class="comp-desc" data-en>Talent development, mentorship and maintaining team resilience.</p>
+      <div class="comp-cases">
+        <a href="#case-4" class="comp-case-btn" onclick="openCase('case-4');return false;" data-ru>Кейс 4. Спасение «кандидата на увольнение»</a>
+        <a href="#case-4" class="comp-case-btn" onclick="openCase('case-4');return false;" data-en>Case 4. Saving the termination candidate</a>
+        <a href="#case-5" class="comp-case-btn" onclick="openCase('case-5');return false;" data-ru>Кейс 5. «Совет Лидов» и защита от Scope Creep</a>
+        <a href="#case-5" class="comp-case-btn" onclick="openCase('case-5');return false;" data-en>Case 5. Leads Council &amp; Scope Creep</a>
+        <a href="#case-6" class="comp-case-btn" onclick="openCase('case-6');return false;" data-ru>Кейс 6. Карты компетенций и грейдирование</a>
+        <a href="#case-6" class="comp-case-btn" onclick="openCase('case-6');return false;" data-en>Case 6. Competency maps &amp; grading</a>
+        <a href="#case-20" class="comp-case-btn" onclick="openCase('case-20');return false;" data-ru>Кейс 20. Стабилизация после ухода лида</a>
+        <a href="#case-20" class="comp-case-btn" onclick="openCase('case-20');return false;" data-en>Case 20. Stabilization after lead exit</a>
+      </div>
+    </div>
+
+    <div class="comp-card reveal">
+      <div class="comp-icon">📊</div>
+      <p class="comp-title">Business Operations &amp; Automation</p>
+      <p class="comp-desc" data-ru>Оптимизация маржинальности и цифровая трансформация внутренних процессов.</p>
+      <p class="comp-desc" data-en>Margin optimization and digital transformation of internal processes.</p>
+      <div class="comp-cases">
+        <a href="#case-3" class="comp-case-btn" onclick="openCase('case-3');return false;" data-ru>Кейс 3. Discovery «Пластилин vs Лазер»</a>
+        <a href="#case-3" class="comp-case-btn" onclick="openCase('case-3');return false;" data-en>Case 3. Discovery: Plasticine vs Laser</a>
+        <a href="#case-9" class="comp-case-btn" onclick="openCase('case-9');return false;" data-ru>Кейс 9. Интеграция P&amp;L и ТМЦ</a>
+        <a href="#case-9" class="comp-case-btn" onclick="openCase('case-9');return false;" data-en>Case 9. P&amp;L &amp; inventory integration</a>
+        <a href="#case-11" class="comp-case-btn" onclick="openCase('case-11');return false;" data-ru>Кейс 11. Оптимизация операционных процессов</a>
+        <a href="#case-11" class="comp-case-btn" onclick="openCase('case-11');return false;" data-en>Case 11. Operations optimization</a>
+        <a href="#case-12" class="comp-case-btn" onclick="openCase('case-12');return false;" data-ru>Кейс 12. Фидбек-петля «Поле — Офис»</a>
+        <a href="#case-12" class="comp-case-btn" onclick="openCase('case-12');return false;" data-en>Case 12. Field-Office feedback loop</a>
+        <a href="#case-15" class="comp-case-btn" onclick="openCase('case-15');return false;" data-ru>Кейс 15. Self-made интеграция 1С</a>
+        <a href="#case-15" class="comp-case-btn" onclick="openCase('case-15');return false;" data-en>Case 15. 1C self-made integration</a>
+        <a href="#case-17" class="comp-case-btn" onclick="openCase('case-17');return false;" data-ru>Кейс 17. Автоматизированный калькулятор КП</a>
+        <a href="#case-17" class="comp-case-btn" onclick="openCase('case-17');return false;" data-en>Case 17. Automated proposal calculator</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ══ CASES ══ -->
+<section class="section section-alt" id="cases">
+  <div class="section-inner">
+  <div class="section-header reveal">
+    
+    <h2 data-ru>Ключевые результаты</h2>
+    <h2 data-en>Key results</h2>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="cases-list">
+
+    <div class="acc-item reveal" id="case-1">
+      <div class="acc-header" onclick="toggleCase('case-1')">
+        <div class="acc-num">01</div>
+        <div class="acc-title">
+          <span data-ru>Реструктуризация монолита и модульная система продаж</span>
+          <span data-en>Monolith restructuring and modular sales system</span>
+        </div>
+        <div class="acc-metric-preview"><div class="acc-metric-val">↑TAM</div><div class="acc-metric-lbl" data-ru>рост рынка</div><div class="acc-metric-lbl" data-en>market growth</div></div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+        <span class="acc-tag">Product Strategy &amp; Growth</span>
+        <ul class="star-list">
+          <li data-label="S" data-ru><span class="star-cell">Продукт был «монолитным», тяжёлым и дорогим. Компании с разным уровнем цифровой зрелости были вынуждены покупать его целиком, даже если им нужна была лишь часть функций. Это критически сужало рынок (только энергетика) и отсекало потенциальных заказчиков. Лид разработки и Владелец продукта сопротивлялись изменениям, считая, что продукт ценен только в полном сборе.</span></li>
+          <li data-label="S" data-en><span class="star-cell">The product was monolithic, heavy and expensive. Companies had to buy it whole even if they only needed part. This critically narrowed the market (energy only). The dev lead and manager resisted, believing the product only had value as a whole.</span></li>
+          <li data-label="T" data-ru><span class="star-cell">Перестроить архитектуру продукта в модульную матрицу, чтобы предложить любому предприятию Core-ядро и модули на выбор. Внедрить гибкое лицензирование и автоматизировать расчёт стоимости.</span></li>
+          <li data-label="T" data-en><span class="star-cell">Rebuild the product into a modular matrix: Core + optional modules for any enterprise. Implement flexible licensing and automate pricing.</span></li>
+                    <li data-label="A" data-ru>
+            <ul class="bullet-list">
+              <li>Провела тяжёлые переговоры с лидом разработки, финдиректором и исполнительным директором, убедив их посчитать затраты на «дробление»</li>
+              <li>Совместно с лидом разработки выделила Core-модули и функции, которые можно скрывать в системе.</li>
+              <li>Совместно с экономистом и инженерами разработала многофакторную матрицу стоимости.</li>
+              <li>Свела в единую систему пять переменных: состав модулей ПО, объём лицензий, количество объектов контроля (МТР + персонал), физическую инфраструктуру рабочих мест и комплектацию мобильных складов.</li>
+              <li>Интегрировала калькулятор рентабельности — сейлз видел реальную прибыль в момент формирования предложения.</li>
+            </ul>
+          </li>
+
+                    <li data-label="A" data-en>
+            <ul class="bullet-list">
+              <li>Negotiated with dev lead, CFO and CEO, convincing them to calculate "splitting" costs.</li>
+              <li>Identified Core modules with tech lead.</li>
+              <li>Built a multifactor cost matrix with the economist.</li>
+              <li>Unified five variables: SW modules, license volume, control objects, workstation infrastructure, mobile warehouse kits.</li>
+              <li>Integrated a profitability calculator — sales saw real profit at proposal time.</li>
+            </ul>
+          </li>
+
+                    <li data-label="R" data-ru>
+            <ul class="bullet-list">
+              <li>Продукт стал конкурентоспособным для всего промышленного сектора.</li>
+              <li>Гибкий вход к заказчикам с любым бюджетом.</li>
+              <li>Риск продажи «в минус» ликвидирован.</li>
+              <li>Время подготовки КП — с нескольких дней до 15 минут.</li>
+              <li>Проектная команда получила чёткие рамки бюджета на старте.</li>
+            </ul>
+          </li>
+
+                    <li data-label="R" data-en>
+            <ul class="bullet-list">
+              <li>Product competitive across the industrial sector.</li>
+              <li>Flexible entry for any budget.</li>
+              <li>Zero-loss risk eliminated.</li>
+              <li>Proposal prep: days → 15 minutes.</li>
+              <li>Project team got clear budget boundaries from day one.</li>
+            </ul>
+          </li>
+
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="acc-item reveal" id="case-2">
+      <div class="acc-header" onclick="toggleCase('case-2')">
+        <div class="acc-num">02</div>
+        <div class="acc-title">
+          <span data-ru>GR-валидация и сертификация продукта (Минпромторг, Сколково и ФРИИ)</span>
+          <span data-en>GR validation and certification (Ministry of Industry, Skolkovo &amp; IIDF)</span>
+        </div>
+        <div class="acc-metric-preview"><div class="acc-metric-val">✓</div><div class="acc-metric-lbl" data-ru>реестр + грант</div><div class="acc-metric-lbl" data-en>registry + grant</div></div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+        <span class="acc-tag">Product Strategy &amp; Growth</span>
+        <ul class="star-list">
+          <li data-label="S" data-ru><span class="star-cell">Для работы с государственными корпорациями и участия в крупных тендерах продукту требовалось официальное признание на уровне министерств и профильных институтов развития. Это было критическим условием для легитимизации решений и масштабирования сотрудничества с заказчиками уровня АЭС.</span></li>
+          <li data-label="S" data-en><span class="star-cell">Working with state corporations and major tenders required official recognition at the ministry level — a critical condition for legitimizing solutions and scaling cooperation with nuclear-level clients.</span></li>
+          <li data-label="T" data-ru><span class="star-cell">Обеспечить включение ПО в реестр Минпромторга, получить резидентство Сколково и защитить инновационность проекта перед экспертами ФРИИ.</span></li>
+          <li data-label="T" data-en><span class="star-cell">Get the software listed in the Ministry of Industry registry, obtain Skolkovo residency, and defend the project's innovation to IIDF experts.</span></li>
+          <li data-label="A" data-ru>
+            <ul class="bullet-list">
+              <li>Возглавила кросс-функциональную группу по подготовке заявок, выступая «точкой сборки» и ответственным за финальное качество всех пакетов документов.</li>
+              <li>Лично сформировала ключевую документацию для Сколково, Минпромторга и ФРИИ, собрав техническую архитектуру, бизнес-модель и социальные эффекты. Успешно прошла этап предприёмки Сколково.</li>
+              <li>Синхронизировала работу экономистов, юристов и инженеров. Обеспечила соблюдение жёстких юридических регламентов и дедлайнов подачи.</li>
+              <li>Лично курировала прохождение комиссий и проводила презентации для экспертных советов, аргументируя уникальность решений.</li>
+            </ul>
+          </li>
+          <li data-label="A" data-en>
+            <ul class="bullet-list">
+              <li>Led the cross-functional application team as the "assembly point" responsible for final document quality.</li>
+              <li>Personally prepared core documentation for Skolkovo, Ministry of Industry and IIDF — technical architecture, business model, social impact. Passed Skolkovo pre-acceptance successfully.</li>
+              <li>Synchronized economists, lawyers and engineers. Ensured strict legal compliance and submission deadlines.</li>
+              <li>Personally managed commissions and presented to expert panels, arguing solution uniqueness and readiness for strategic facilities.</li>
+            </ul>
+          </li>
+          <li data-label="R" data-ru>
+            <ul class="bullet-list">
+              <li>Продукт включён в реестр Минпромторга, получен грант ФРИИ и статус резидента Сколково.</li>
+              <li>Эти достижения стали «знаком качества» для заказчиков, обеспечив технологическое доверие и юридическую чистоту при заключении контрактов федерального масштаба.</li>
+            </ul>
+          </li>
+          <li data-label="R" data-en>
+            <ul class="bullet-list">
+              <li>Product listed in Ministry of Industry registry, IIDF grant received, Skolkovo residency obtained.</li>
+              <li>These achievements became a quality seal for clients, ensuring technological trust and legal compliance for federal-scale contracts.</li>
+            </ul>
+          </li>
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="acc-item reveal" id="case-3">
+      <div class="acc-header" onclick="toggleCase('case-3')">
+        <div class="acc-num">03</div>
+        <div class="acc-title">
+          <span data-ru>Discovery «Пластилин vs Лазер» — поиск точек оптимизации</span>
+          <span data-en>Discovery "Plasticine vs Laser" — finding optimization points</span>
+        </div>
+        <div class="acc-metric-preview"><div class="acc-metric-val">🔍</div><div class="acc-metric-lbl">field research</div></div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+        <span class="acc-tag">Product Strategy &amp; Growth</span>
+        <ul class="star-list">
+          <li data-label="S" data-ru><span class="star-cell">В ходе полевых исследований на АЭС была выявлена неэффективность процесса замера зазоров шестерён. Метод «пластилинового оттиска» требовал многократных манипуляций краном, что увеличивало общие сроки ремонта узла.</span></li>
+          <li data-label="S" data-en><span class="star-cell">Field research at the nuclear plant revealed inefficiency in the gear clearance measurement process. The "plasticine impression" method required multiple crane operations, extending overall repair timelines.</span></li>
+          <li data-label="T" data-ru><span class="star-cell">Найти технологичное решение, позволяющее сократить количество операций с краном и оптимизировать внесение данных в систему.</span></li>
+          <li data-label="T" data-en><span class="star-cell">Find a tech solution to reduce crane operations and optimize data entry into the system.</span></li>
+          <li data-label="A" data-ru>
+            <ul class="bullet-list">
+              <li>Провела анализ рынка измерительных приборов и предложила использовать бесконтактные лазерные датчики для дистанционного замера.</li>
+              <li>В ходе обсуждения с инженерами гипотеза об автоматической передаче данных была отклонена: установка дополнительных модулей на поверяемое оборудование нарушает регламенты сертификации.</li>
+              <li>Предложила альтернативу: лазерный датчик с ручным внесением данных — исключает итерационный процесс с пластилином и сокращает количество подъёмов детали.</li>
+            </ul>
+          </li>
+          <li data-label="A" data-en>
+            <ul class="bullet-list">
+              <li>Analyzed the measurement equipment market and proposed non-contact laser sensors for remote measurement.</li>
+              <li>Automatic data transfer was ruled out during engineering discussions — additional modules on calibrated equipment violate certification regulations.</li>
+              <li>Proposed alternative: laser sensor with manual data entry — eliminates plasticine iteration and reduces lifting operations.</li>
+            </ul>
+          </li>
+          <li data-label="R" data-ru>
+            <ul class="bullet-list">
+              <li>Решение представлено заказчику, однако не вошло в объём следующего контракта и осталось на этапе проработанного концепта.</li>
+              <li>Кейс продемонстрировал глубокую экспертизу команды в понимании критических процессов на объекте и готовность предлагать обоснованные пути оптимизации.</li>
+            </ul>
+          </li>
+          <li data-label="R" data-en>
+            <ul class="bullet-list">
+              <li>Solution presented to the client but not included in the next contract scope — remained at the elaborated concept stage.</li>
+              <li>The case demonstrated the team's deep expertise in critical facility processes and readiness to propose grounded optimization paths.</li>
+            </ul>
+          </li>
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="acc-item reveal" id="case-4">
+      <div class="acc-header" onclick="toggleCase('case-4')">
+        <div class="acc-num">04</div>
+        <div class="acc-title">
+          <span data-ru>Спасение «кандидата на увольнение» (Кейс дизайнера)</span>
+          <span data-en>Saving the "termination candidate" (Designer case)</span>
+        </div>
+        <div class="acc-metric-preview"><div class="acc-metric-val">↑</div><div class="acc-metric-lbl" data-ru>повышение</div><div class="acc-metric-lbl" data-en>promoted</div></div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+        <span class="acc-tag">People Management &amp; Mentorship</span>
+        <ul class="star-list">
+          <li data-label="S" data-ru><span class="star-cell">При вступлении в должность лида продуктовой команды мне «по наследству» достался младший дизайнер. Команда была крайне недовольна качеством её работы, лид разработки настаивал на увольнении, а сама сотрудница находилась в состоянии глубокого выгорания и демотивации.</span></li>
+          <li data-label="S" data-en><span class="star-cell">On joining as product team lead, I inherited a junior designer. The team was deeply dissatisfied with her work quality, the dev lead pushed for termination, and the employee herself was in a state of deep burnout and demotivation.</span></li>
+          <li data-label="T" data-ru><span class="star-cell">Провести аудит компетенций, выявить истинные причины низкой производительности и принять решение: возможно ли адаптировать специалиста под задачи бизнеса или необходимо расстаться.</span></li>
+          <li data-label="T" data-en><span class="star-cell">Audit competencies, identify the true root causes of low performance and decide: can this specialist be adapted to business needs, or is separation necessary.</span></li>
+                    <li data-label="A" data-ru>
+            <ul class="bullet-list">
+              <li>Выяснила, что сотрудница не понимает свою роль, не получает конструктивного фидбека и перегружена нецелевыми задачами от топ-менеджмента.</li>
+              <li>Договорилась с лидом разработки о «месяце тишины» (мораторий на критику)</li>
+              <li>С помощью AI составила детальную карту компетенций (IDP) с чёткими метриками и точками контроля.</li>
+              <li>Интегрировала дизайнера в связку с бизнес-аналитиком и ввела еженедельные обучающие созвоны.</li>
+            </ul>
+          </li>
+
+                    <li data-label="A" data-en>
+            <ul class="bullet-list">
+              <li>Found she didn't understand her role, received no feedback, and was overloaded with off-target tasks from top management.</li>
+              <li>Arranged a "month of silence" (criticism moratorium) with the dev lead.</li>
+              <li>With AI help, built a detailed competency map (IDP) with clear metrics and checkpoints.</li>
+              <li>Integrated the designer with the business analyst and introduced weekly product learning calls.</li>
+            </ul>
+          </li>
+
+                    <li data-label="R" data-ru>
+            <ul class="bullet-list">
+              <li>Сотрудница полностью восстановила продуктивность за месяц, через 3 месяца прошла аттестацию и получила повышение.</li>
+              <li>Конфликт между разработкой и дизайном исчерпан.</li>
+              <li>Компания сэкономила минимум 3–6 окладов на найме нового специалиста.</li>
+            </ul>
+          </li>
+
+                    <li data-label="R" data-en>
+            <ul class="bullet-list">
+              <li>Employee fully restored productivity within a month, passed assessment and was promoted after 3 months.</li>
+              <li>Dev-design conflict resolved.</li>
+              <li>Company saved at least 3–6 salaries in new-hire costs.</li>
+            </ul>
+          </li>
+
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="acc-item reveal" id="case-5">
+      <div class="acc-header" onclick="toggleCase('case-5')">
+        <div class="acc-num">05</div>
+        <div class="acc-title">
+          <span data-ru>Создание «Совета Лидов» и защита команды от Scope Creep</span>
+          <span data-en>Building the "Leads Council" and protecting the team from Scope Creep</span>
+        </div>
+        <div class="acc-metric-preview"><div class="acc-metric-val">🛡</div><div class="acc-metric-lbl" data-ru>стабильный цикл</div><div class="acc-metric-lbl" data-en>stable cycle</div></div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+        <span class="acc-tag">People Management &amp; Mentorship</span>
+        <ul class="star-list">
+          <li data-label="S" data-ru><span class="star-cell">Регулярное вмешательство руководства в процесс разработки с хаотичными внеплановыми правками приводило к деморализации команды, потере фокуса и систематическим срывам сроков Roadmap.</span></li>
+          <li data-label="S" data-en><span class="star-cell">Regular management interference with chaotic unplanned changes led to team demoralization, loss of focus, and systematic Roadmap deadline failures.</span></li>
+          <li data-label="T" data-ru><span class="star-cell">Создать управленческий контур, защищающий ресурс разработки от хаотичных вводных и обеспечивающий выполнение стратегических задач.</span></li>
+          <li data-label="T" data-en><span class="star-cell">Create a management structure protecting development resources from chaotic inputs and ensuring strategic task delivery.</span></li>
+          <li data-label="A" data-ru>
+            <ul class="bullet-list">
+              <li>Инициировала создание «Совета лидов» (разработка, инженерия, продукт) — единой технической позиции перед лицом руководства.</li>
+              <li>Ввела регламент: любая внеплановая задача принималась только при исключении эквивалентной из спринта. Каждое решение фиксировалось в таск-трекере с указанием ответственного за смену приоритетов.</li>
+              <li>Взяла на себя первичную фильтрацию эмоциональных запросов руководства, переводя их в структурированные технические задания и ограждая команду от прямого деструктивного влияния.</li>
+            </ul>
+          </li>
+          <li data-label="A" data-en>
+            <ul class="bullet-list">
+              <li>Initiated a "Leads Council" (dev, engineering, product) — a unified technical position facing management.</li>
+              <li>Introduced a rule: any unplanned task only accepted by removing an equivalent from the sprint. Each decision logged in the tracker with the person responsible for priority change.</li>
+              <li>Took on primary filtering of emotional management requests, converting them into structured specs and shielding the team from direct destructive influence.</li>
+            </ul>
+          </li>
+          <li data-label="R" data-ru>
+            <ul class="bullet-list">
+              <li>Команда перешла из реактивного режима в плановый.</li>
+              <li>Удалось сохранить стабильный цикл релизов и выполнить Roadmap вопреки внешней турбулентности.</li>
+              <li>Снизился уровень выгорания ключевых специалистов благодаря прозрачным правилам игры.</li>
+            </ul>
+          </li>
+          <li data-label="R" data-en>
+            <ul class="bullet-list">
+              <li>Team shifted from reactive to planned mode.</li>
+              <li>Maintained a stable release cycle and delivered the Roadmap despite external turbulence.</li>
+              <li>Burnout levels among key specialists dropped thanks to transparent ground rules.</li>
+            </ul>
+          </li>
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="acc-item reveal" id="case-6">
+      <div class="acc-header" onclick="toggleCase('case-6')">
+        <div class="acc-num">06</div>
+        <div class="acc-title">
+          <span data-ru>Внедрение карт компетенций и прозрачного грейдирования</span>
+          <span data-en>Implementing competency maps and transparent grading</span>
+        </div>
+        <div class="acc-metric-preview"><div class="acc-metric-val">↓</div><div class="acc-metric-lbl" data-ru>текучесть</div><div class="acc-metric-lbl" data-en>churn rate</div></div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+        <span class="acc-tag">People Management &amp; Mentorship</span>
+        <ul class="star-list">
+          <li data-label="S" data-ru><span class="star-cell">В компании отсутствовали единые критерии профессионального роста и прозрачная система оценки эффективности. Это вызывало демотивацию сотрудников и постоянные вопросы о принципах повышения заработной платы и грейдов.</span></li>
+          <li data-label="S" data-en><span class="star-cell">The company lacked unified professional growth criteria and a transparent performance evaluation system, causing employee demotivation and constant questions about salary and grade advancement.</span></li>
+          <li data-label="T" data-ru><span class="star-cell">Выступить инициатором системных изменений и создать прозрачный механизм карьерного трека, масштабируемый на все подразделения.</span></li>
+          <li data-label="T" data-en><span class="star-cell">Initiate systemic change and create a transparent career track mechanism scalable across all departments.</span></li>
+          <li data-label="A" data-ru>
+            <ul class="bullet-list">
+              <li>Совместно с лидами других подразделений вынесла проблему на уровень топ-менеджмента. Убедила руководство в необходимости системы грейдирования для удержания ключевых талантов и стабилизации ФОТ.</li>
+              <li>После согласования подхода разработала детальные карты компетенций для своих команд (менеджеры проектов, бизнес-аналитик, дизайнер).</li>
+              <li>Внедрила объективные KPI, привязанные к росту грейда.</li>
+            </ul>
+          </li>
+          <li data-label="A" data-en>
+            <ul class="bullet-list">
+              <li>Together with other department leads, escalated the issue to top management. Convinced leadership of the need for a grading system to retain key talent and stabilize payroll.</li>
+              <li>After approach alignment, developed detailed competency maps for my teams (project managers, business analyst, designer).</li>
+              <li>Introduced objective KPIs tied to grade advancement.</li>
+            </ul>
+          </li>
+          <li data-label="R" data-ru>
+            <ul class="bullet-list">
+              <li>Инициатива стала стандартом для всей компании.</li>
+              <li>Устранена неопределённость в вопросах карьерного роста — рост исполнительской дисциплины и снижение текучести кадров.</li>
+              <li>Команда получила чёткий ответ на вопрос «за что повышают грейд», что стабилизировало психологический климат.</li>
+            </ul>
+          </li>
+          <li data-label="R" data-en>
+            <ul class="bullet-list">
+              <li>The initiative became a company-wide standard.</li>
+              <li>Career growth ambiguity eliminated — improved execution discipline and significantly reduced staff turnover.</li>
+              <li>The team got a clear answer to "what gets you promoted", stabilizing the psychological climate.</li>
+            </ul>
+          </li>
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="acc-item reveal" id="case-7">
+      <div class="acc-header" onclick="toggleCase('case-7')">
+        <div class="acc-num">07</div>
+        <div class="acc-title">
+          <span data-ru>Создание системы сквозного мониторинга дорожной карты и синхронизация кросс-функциональных команд</span>
+          <span data-en>Cross-team roadmap monitoring system</span>
+        </div>
+        <div class="acc-metric-preview"><div class="acc-metric-val">−2 нед.</div><div class="acc-metric-lbl" data-ru>раннее выявление</div><div class="acc-metric-lbl" data-en>early detection</div></div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+        <span class="acc-tag">Operations &amp; SDLC Optimization</span>
+        <ul class="star-list">
+          <li data-label="S" data-ru><span class="star-cell">В компании параллельно работали несколько автономных команд (продуктовая, инженерная (hardware), инженерная (software), проектный офис). У каждой — свои задачи и локальные таск-борды. Задержка в любом департаменте становилась известна слишком поздно для других департаментов.</span></li>
+          <li data-label="S" data-en><span class="star-cell">Several autonomous teams (product, engineering (2), PMO) worked in parallel with separate trackerboards. A delay in one department became a surprise for the product only at final stages.</span></li>
+          <li data-label="T" data-ru><span class="star-cell">Обеспечить полную прозрачность реализации общей дорожной карты компании, сохранив автономность команд. Создать систему раннего обнаружения задержек.</span></li>
+          <li data-label="T" data-en><span class="star-cell">Provide full Roadmap transparency while preserving team autonomy. Build an early delay detection system.</span></li>
+                    <li data-label="A" data-ru>
+            <ul class="bullet-list">
+              <li>Разработала и внедрила «Мастер-карту» (верхнеуровневую ДК) в таск-трекере, агрегирующую ключевые вехи всех подразделений.</li>
+              <li>Настроила связку задач между локальными досками и Мастер-картой для отслеживания прогресса без погружения в операционные задачи.</li>
+              <li>Ввела регулярные дэйли с руководителями проектов (PMO), фокус — блокеры и отклонения от общего графика.</li>
+              <li>Выстроила иерархию, при которой оперативное управление оставалось на уровне ответственных проджектов, а я контролировала через мониторинг отклонений.</li>
+            </ul>
+          </li>
+
+                    <li data-label="A" data-en>
+            <ul class="bullet-list">
+              <li>Developed a "Master card" (top-level roadmap) in the task tracker aggregating key milestones across all teams.</li>
+              <li>Set up task links between local boards and the Master card for progress tracking without diving into operational tasks.</li>
+              <li>Introduced regular PMO syncs focused on blockers and deviations.</li>
+              <li>Built a hierarchy where operational management stayed with responsible PMs while I controlled via deviation monitoring.</li>
+            </ul>
+          </li>
+
+                    <li data-label="R" data-ru>
+            <ul class="bullet-list">
+              <li>Критические проблемы сводились к нулю — обнаруживались и устранялись на этапе возникновения.</li>
+              <li>Руководство и лиды получили единое окно мониторинга, исключив бесконечные статус-отчёты.</li>
+              <li>Создана устойчивая управленческая структура с защитой стратегии от внезапных срывов.</li>
+            </ul>
+          </li>
+
+                    <li data-label="R" data-en>
+            <ul class="bullet-list">
+              <li>Critical issues reduced to zero — detected and resolved at the moment of emergence.</li>
+              <li>Leadership and leads got a single monitoring window, eliminating endless status reports.</li>
+              <li>A resilient management structure built that protected strategy from sudden failures.</li>
+            </ul>
+          </li>
+
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="acc-item reveal" id="case-8">
+      <div class="acc-header" onclick="toggleCase('case-8')">
+        <div class="acc-num">08</div>
+        <div class="acc-title">
+          <span data-ru>Построение SDLC и операционной вертикали с нуля</span>
+          <span data-en>Building SDLC and operational vertical from scratch</span>
+        </div>
+        <div class="acc-metric-preview"><div class="acc-metric-val">+20%</div><div class="acc-metric-lbl" data-ru>скорость тикетов</div><div class="acc-metric-lbl" data-en>ticket velocity</div></div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+        <span class="acc-tag">Operations &amp; SDLC Optimization</span>
+        <ul class="star-list">
+          <li data-label="S" data-ru><span class="star-cell">В компании полностью отсутствовали формализованные процессы: задачи терялись, прозрачности бюджетов на закупки не было, а разработка страдала от хаотичного вмешательства руководства.</span></li>
+          <li data-label="S" data-en><span class="star-cell">The company had no formalized processes: tasks were lost, procurement budgets were opaque, development suffered from chaotic management interference.</span></li>
+          <li data-label="T" data-ru><span class="star-cell">Выстроить единый цикл разработки и внедрения (от гипотезы до релиза), синхронизировать работу команд разработки, инженеров и тестировщиков, защитить команду от несистемных задач.</span></li>
+          <li data-label="T" data-en><span class="star-cell">Build a unified development and deployment cycle (hypothesis to release), synchronize dev, engineering and QA teams, protect the team from non-systematic tasks.</span></li>
+                    <li data-label="A" data-ru>
+            <ul class="bullet-list">
+              <li>Настроила YouTrack с глубокой автоматизацией (авто-создание связанных задач на баги, наследование исполнителей,  и проч.)</li>
+              <li>Перенесла закупки в трекер, связав счета с карточками задач для контроля P&amp;L.</li>
+              <li>Инициировала создание «совета лидов» (Product + Dev + Eng), спроектировали флоу релизов и правила приёмки.</li>
+              <li>Внедрила жёсткую политику «Exchange Policy»: при попытке добавить внеплановую задачу команда аргументированно выставляла цену — «Берём это, но сдвигаем вот эти пункты Roadmap».</li>
+            </ul>
+          </li>
+
+                    <li data-label="A" data-en>
+            <ul class="bullet-list">
+              <li>Configured YouTrack with deep automation (auto bug-linked tasks, assignee inheritance, notifications, etc.)</li>
+              <li>Moved procurement into the tracker, linking invoices to task cards for P&amp;L control.</li>
+              <li>Initiated a "leads council" (Product + Dev + Eng), designed release flow and acceptance rules.</li>
+              <li>Implemented strict "Exchange Policy": any unplanned task addition was met with a clear trade-off — "We take this, but we shift these Roadmap items."</li>
+            </ul>
+          </li>
+
+                    <li data-label="R" data-ru>
+            <ul class="bullet-list">
+              <li>Создана прозрачная среда ответственности.</li>
+              <li>Дорожная карта стала рабочим инструментом, а не формальностью.</li>
+              <li>Внедрена культура предсказуемого результата: бизнес получил понимание сроков и ресурсов на месяцы вперёд.</li>
+            </ul>
+          </li>
+
+                    <li data-label="R" data-en>
+            <ul class="bullet-list">
+              <li>A transparent accountability environment was created.</li>
+              <li>The roadmap became a working tool, not a formality.</li>
+              <li>A culture of predictable delivery was established: business got visibility into timelines and resources months ahead.</li>
+            </ul>
+          </li>
+
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="acc-item reveal" id="case-9">
+      <div class="acc-header" onclick="toggleCase('case-9')">
+        <div class="acc-num">09</div>
+        <div class="acc-title">
+          <span data-ru>Интеграция P&amp;L и учёта ТМЦ в таск-трекер</span>
+          <span data-en>P&amp;L and inventory integration into the task tracker</span>
+        </div>
+        <div class="acc-metric-preview"><div class="acc-metric-val">real-time</div><div class="acc-metric-lbl">P&amp;L</div></div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+        <span class="acc-tag">Operations &amp; SDLC Optimization</span>
+        <ul class="star-list">
+          <li data-label="S" data-ru><span class="star-cell">Финансовый учёт существовал отдельно от задач разработки. Было невозможно оперативно понять себестоимость конкретной фичи или этапа, так как данные о затратах не были привязаны к рабочим процессам.</span></li>
+          <li data-label="S" data-en><span class="star-cell">Financial accounting existed separately from development tasks. It was impossible to quickly understand the cost of a specific feature or stage, as expense data wasn't tied to work processes.</span></li>
+          <li data-label="T" data-ru><span class="star-cell">Связать финансовые потоки с операционной деятельностью команд для получения прозрачной картины расходов.</span></li>
+          <li data-label="T" data-en><span class="star-cell">Link financial flows to team operations to get a transparent expense picture.</span></li>
+          <li data-label="A" data-ru>
+            <ul class="bullet-list">
+              <li>Внедрила систему, при которой учет закупок был интегрирован напрямую в карточки задач YouTrack.</li>
+              <li>Настроила процесс так, чтобы каждый закупленный датчик или оказанная услуга привязывались к конкретному этапу или задаче.</li>
+            </ul>
+          </li>
+          <li data-label="A" data-en>
+            <ul class="bullet-list">
+              <li>Implemented a system where the invoice and inventory module was integrated directly into YouTrack task cards.</li>
+              <li>Set up the process so every purchased sensor or service was tied to a specific stage or task.</li>
+            </ul>
+          </li>
+          <li data-label="R" data-ru>
+            <ul class="bullet-list">
+              <li>Появилась возможность видеть P&amp;L проекта в реальном времени.</li>
+              <li>Компания получила точные данные по фактическим затратам, что позволило качественнее рассчитывать бюджеты для будущих тендеров.</li>
+            </ul>
+          </li>
+          <li data-label="R" data-en>
+            <ul class="bullet-list">
+              <li>Real-time P&amp;L visibility achieved.</li>
+              <li>The company got accurate actual cost data, enabling better budget calculations for future tenders.</li>
+            </ul>
+          </li>
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="acc-item reveal" id="case-10">
+      <div class="acc-header" onclick="toggleCase('case-10')">
+        <div class="acc-num">10</div>
+        <div class="acc-title">
+          <span data-ru>Управление сопротивлением и внедрение инноваций (Change Management)</span>
+          <span data-en>Managing resistance and introducing innovation (Change Management)</span>
+        </div>
+        <div class="acc-metric-preview"><div class="acc-metric-val">100%</div><div class="acc-metric-lbl">adoption</div></div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+        <span class="acc-tag">Change Management &amp; Adoption</span>
+        <ul class="star-list">
+          <li data-label="S" data-ru><span class="star-cell">При внедрении системы цифровых складов на одном из участков команда столкнулась с агрессивным саботажем со стороны рабочих. Сотрудники привыкли к старым методам («распашные» шкафы с амбарными замками) и воспринимали новую технологию как неудобную и навязанную сверху, доходя до физической порчи оборудования.</span></li>
+          <li data-label="S" data-en><span class="star-cell">During digital storage system deployment, the team faced aggressive sabotage from workers. Employees were accustomed to old methods (swing-door cabinets with padlocks) and saw the new technology as inconvenient and imposed from above — going as far as physically damaging equipment.</span></li>
+          <li data-label="T" data-ru><span class="star-cell">Снять сопротивление коллектива, выявить реальные причины недовольства и обеспечить переход на использование цифровых модулей.</span></li>
+          <li data-label="T" data-en><span class="star-cell">Overcome staff resistance, identify real causes of dissatisfaction, and ensure adoption of digital modules.</span></li>
+                    <li data-label="A" data-ru>
+            <ul class="bullet-list">
+              <li>Вместо административного давления инициировала диалог с неформальным лидером группы (старшим смены)</li>
+              <li>Провела включённое наблюдение за их привычным рабочим процессом.</li>
+              <li>В ходе совместного тест-драйва «старой» системы подсветила скрытые потери времени (поиск ключей, хаос внутри шкафов)</li>
+              <li>Выявила реальную техническую проблему — неудобное расположение модулей.</li>
+              <li>В течение 2 дней координировала инженерную команду по переносу инфраструктуры на локацию, выбранную самими рабочими.</li>
+            </ul>
+          </li>
+
+                    <li data-label="A" data-en>
+            <ul class="bullet-list">
+              <li>Instead of administrative pressure, initiated dialogue with the informal group leader (shift supervisor)</li>
+              <li>Conducted participant observation of their habitual workflow.</li>
+              <li>During a joint "old system" test-drive, highlighted hidden time losses (key-searching, cabinet chaos)</li>
+              <li>Identified the real technical problem — inconvenient module placement.</li>
+              <li>In 2 days coordinated the engineering team to relocate infrastructure to a location chosen by the workers themselves.</li>
+            </ul>
+          </li>
+
+                    <li data-label="R" data-ru>
+            <ul class="bullet-list">
+              <li>Конфликт был исчерпан без привлечения вышестоящего руководства.</li>
+              <li>Лояльность старшего смены позволила успешно выдать персональные карты доступа всей бригаде.</li>
+              <li>Процент использования системы вырос с нулевого до целевого показателя.</li>
+            </ul>
+          </li>
+
+                    <li data-label="R" data-en>
+            <ul class="bullet-list">
+              <li>Conflict resolved without escalating to senior management.</li>
+              <li>The shift supervisor's loyalty enabled successful issuance of personal access cards to the entire team.</li>
+              <li>System usage rate grew from zero to the target level.</li>
+            </ul>
+          </li>
+
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="acc-item reveal" id="case-11">
+      <div class="acc-header" onclick="toggleCase('case-11')">
+        <div class="acc-num">11</div>
+        <div class="acc-title">
+          <span data-ru>Оптимизация операционных процессов (Hardware + Software)</span>
+          <span data-en>Operational process optimization (Hardware + Software)</span>
+        </div>
+        <div class="acc-metric-preview"><div class="acc-metric-val">×3</div><div class="acc-metric-lbl" data-ru>скорость инвент.</div><div class="acc-metric-lbl" data-en>inventory speed</div></div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+        <span class="acc-tag">Change Management &amp; Adoption</span>
+        <ul class="star-list">
+          <li data-label="S" data-ru><span class="star-cell">В системе управления цифровым складом на АЭС наблюдался хаос: рабочие игнорировали функцию цифрового поиска, вручную перебирали инструменты в ящиках, что приводило к пересортице и потере времени на поиск МТР во время критических ремонтных работ.</span></li>
+          <li data-label="S" data-en><span class="star-cell">The nuclear plant digital storage management system was in chaos: workers ignored the digital search function, manually rummaged through tool drawers, causing missorting and time loss searching for MRO items during critical maintenance work.</span></li>
+          <li data-label="T" data-ru><span class="star-cell">Снизить влияние человеческого фактора на порядок в модулях и сократить время поиска инструментов без прямого административного принуждения.</span></li>
+          <li data-label="T" data-en><span class="star-cell">Reduce the human factor impact on module order and cut tool search time without direct administrative coercion.</span></li>
+                    <li data-label="A" data-ru>
+            <ul class="bullet-list">
+              <li>Спроектировала и внедрила функционал «Реестра модулей».</li>
+              <li>Разработала логику автоматической инвентаризации: после каждого цикла «открытия-закрытия» ящика система сверяла фактическое содержимое с эталонным реестром.</li>
+              <li>Внедрила систему визуальных алертов («красная подложка» для предметов-нарушителей), которая мгновенно подсвечивала ошибки в интерфейсе бригадира.</li>
+            </ul>
+          </li>
+
+                    <li data-label="A" data-en>
+            <ul class="bullet-list">
+              <li>Designed and implemented the "Module Registry" functionality.</li>
+              <li>Developed automatic inventory logic: after each "open-close" cycle the system compared actual contents with the master registry.</li>
+              <li>Introduced visual alerts ("red underlay" for offending items) that instantly highlighted errors in the foreman's interface.</li>
+            </ul>
+          </li>
+
+                    <li data-label="R" data-ru>
+            <ul class="bullet-list">
+              <li>Внедрение «мягкого контроля» привело к тому, что рабочие привыкли возвращать инструмент на места.</li>
+              <li>Обеспечена 100% прозрачность остатков в реальном времени и значительно сокращено время на подготовку смен (ликвидация ручного поиска).</li>
+            </ul>
+          </li>
+
+                    <li data-label="R" data-en>
+            <ul class="bullet-list">
+              <li>"Soft control" adoption led workers to habitually return tools to their places.</li>
+              <li>Achieved 100% real-time inventory transparency and significantly reduced shift preparation time by eliminating manual searching.</li>
+            </ul>
+          </li>
+
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="acc-item reveal" id="case-12">
+      <div class="acc-header" onclick="toggleCase('case-12')">
+        <div class="acc-num">12</div>
+        <div class="acc-title">
+          <span data-ru>Фидбек-петля «Поле — Офис»</span>
+          <span data-en>"Field — Office" feedback loop</span>
+        </div>
+        <div class="acc-metric-preview"><div class="acc-metric-val">7 дн.</div><div class="acc-metric-lbl" data-ru>цикл правок</div><div class="acc-metric-lbl" data-en>fix cycle</div></div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+        <span class="acc-tag">Change Management &amp; Adoption</span>
+        <ul class="star-list">
+          <li data-label="S" data-ru><span class="star-cell">В ходе аудита эксплуатации выявлен разрыв между проектными решениями интерфейса и реальными условиями работы на АЭС. Линейный персонал работает в СИЗ (перчатки), при недостаточном освещении и в условиях жёсткого ремонтного регламента — что приводило к ошибкам ввода данных и замедляло рабочие процессы.</span></li>
+          <li data-label="S" data-en><span class="star-cell">An operations audit revealed a gap between interface design decisions and real working conditions at the nuclear plant. Floor staff work in PPE (gloves), poor lighting and strict repair schedule constraints — leading to data entry errors and workflow slowdowns.</span></li>
+          <li data-label="T" data-ru><span class="star-cell">Адаптировать пользовательский интерфейс ПО под физические ограничения среды эксплуатации и наладить канал оперативного получения обратной связи от конечных пользователей.</span></li>
+          <li data-label="T" data-en><span class="star-cell">Adapt the software UI to the physical limitations of the operating environment and establish a rapid end-user feedback channel.</span></li>
+          <li data-label="A" data-ru>
+            <ul class="bullet-list">
+              <li>Подготовила для команды разработки детализированное описание условий эксплуатации, зафиксировав критические факторы: работа в СИЗ, уровень освещённости, особенности взаимодействия с оборудованием.</li>
+              <li>Выстроила систему получения обратной связи и внедрила механизм оперативной фиксации замечаний персонала.</li>
+              <li>Сформировала реестр приоритетных доработок («Бэклог полевых правок») и обеспечила их интеграцию в план разработки. Достигнута скорость выпуска обновлений по критическим замечаниям в течение одной рабочей недели.</li>
+            </ul>
+          </li>
+          <li data-label="A" data-en>
+            <ul class="bullet-list">
+              <li>Prepared a detailed operating conditions description for the dev team, documenting critical factors: PPE requirements, lighting levels, equipment interaction specifics.</li>
+              <li>Built a feedback system and implemented a rapid staff complaint logging mechanism.</li>
+              <li>Created a prioritized improvement backlog ("Field fixes backlog") and ensured integration into the development plan. Critical issue updates achieved within one working week.</li>
+            </ul>
+          </li>
+          <li data-label="R" data-ru>
+            <ul class="bullet-list">
+              <li>Эргономика продукта приведена в соответствие с реальными условиями работы на объекте.</li>
+              <li>Существенно снижено сопротивление персонала при внедрении системы.</li>
+              <li>Минимизировано количество ошибок, вызванных неудобством интерфейса.</li>
+            </ul>
+          </li>
+          <li data-label="R" data-en>
+            <ul class="bullet-list">
+              <li>Product ergonomics aligned with real on-site working conditions.</li>
+              <li>Staff resistance during system rollout significantly reduced.</li>
+              <li>Interface-related errors minimized.</li>
+            </ul>
+          </li>
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="acc-item reveal" id="case-13">
+      <div class="acc-header" onclick="toggleCase('case-13')">
+        <div class="acc-num">13</div>
+        <div class="acc-title">
+          <span data-ru>Запуск нового продуктового домена через «быструю разработку» и оптимизацию R&amp;D бюджета</span>
+          <span data-en>Launching a new product domain via rapid R&amp;D and budget optimization</span>
+        </div>
+        <div class="acc-metric-preview"><div class="acc-metric-val">MVP</div><div class="acc-metric-lbl" data-ru>легализован</div><div class="acc-metric-lbl" data-en>legalized</div></div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+        <span class="acc-tag">Intrapreneurship (Rapid R&amp;D)</span>
+        <ul class="star-list">
+          <li data-label="S" data-ru><span class="star-cell">Предыдущая попытка внедрения мобильного решения провалилась из-за отсутствия ТЗ и контроля аутсорса. Руководство было настроено скептически и не выделяло бюджет на повторную разработку, несмотря на очевидный запрос со стороны инженеров «в полях».</span></li>
+          <li data-label="S" data-en><span class="star-cell">The previous mobile implementation attempt failed due to missing specifications and lack of outsource control. Management was skeptical and refused to allocate budget for a retry, despite obvious demand from field engineers.</span></li>
+          <li data-label="T" data-ru><span class="star-cell">Создать работающий MVP мобильного приложения для RFID-терминалов, чтобы автоматизировать внесение инструментов в базу и контроль зон вскрытого оборудования, используя минимальные ресурсы.</span></li>
+          <li data-label="T" data-en><span class="star-cell">Build a working MVP mobile app for RFID terminals to automate tool inventory entry and opened-equipment zone control, using minimal resources.</span></li>
+                    <li data-label="A" data-ru>
+            <ul class="bullet-list">
+              <li>Инициировала перераспределение внутреннего R&amp;D бюджета (НИОКР) для найма профильного разработчика без привлечения доп. инвестиций.</li>
+              <li>Совместно с лидом инженерной группы разработала поэтапное ТЗ: от базовой инвентаризации до сложного контроля зон доступа.</li>
+              <li>Курировала разработку в режиме «быстрых спринтов» (выдача ТЗ каждые 4 недели), параллельно отрабатывая сопротивление топ-менеджмента.</li>
+              <li>Вывела продукт на реальный объект (АЭС) в сжатые сроки для проверки гипотез в боевых условиях.</li>
+            </ul>
+          </li>
+
+                    <li data-label="A" data-en>
+            <ul class="bullet-list">
+              <li>Initiated redistribution of internal R&amp;D budget to hire a specialist developer without additional investment.</li>
+              <li>Co-developed staged specifications with the engineering lead: from basic inventory to complex zone access control.</li>
+              <li>Managed development in rapid sprint mode (new specs every 4 weeks), while working through top management resistance.</li>
+              <li>Deployed the product to a real facility (nuclear plant) within tight deadlines to test hypotheses in live conditions.</li>
+            </ul>
+          </li>
+
+                    <li data-label="R" data-ru>
+            <ul class="bullet-list">
+              <li>Мобильное приложение стало самым стабильным компонентом системы в ходе сложного ремонта на АЭС.</li>
+              <li>Продукт был полностью легализован руководством и стал неотъемлемой частью экосистемы компании.</li>
+              <li>Сформирован новый продуктовый домен, открывший возможности для дальнейшей автоматизации.</li>
+            </ul>
+          </li>
+
+                    <li data-label="R" data-en>
+            <ul class="bullet-list">
+              <li>The mobile app became the most stable system component during a complex nuclear plant repair.</li>
+              <li>The product was fully legalized by management and became an integral part of the company ecosystem.</li>
+              <li>A new product domain was created, opening opportunities for further automation.</li>
+            </ul>
+          </li>
+
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="acc-item reveal" id="case-14">
+      <div class="acc-header" onclick="toggleCase('case-14')">
+        <div class="acc-num">14</div>
+        <div class="acc-title">
+          <span data-ru>Поэтапный запуск MVP и Lean-разработка</span>
+          <span data-en>Staged MVP launch and Lean development</span>
+        </div>
+        <div class="acc-metric-preview"><div class="acc-metric-val">4 нед.</div><div class="acc-metric-lbl" data-ru>цикл релизов</div><div class="acc-metric-lbl" data-en>release cycle</div></div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+        <span class="acc-tag">Intrapreneurship (Rapid R&amp;D)</span>
+        <ul class="star-list">
+          <li data-label="S" data-ru><span class="star-cell">После неудачных попыток разработки мобильного приложения руководство официально закрыло проект. При этом подготовка к ремонту на АЭС требовала инструмента оперативного контроля, который не имел выделенного финансирования.</span></li>
+          <li data-label="S" data-en><span class="star-cell">After failed mobile app attempts, management officially closed the project. But the upcoming nuclear plant repair required an operational control tool that had no allocated budget.</span></li>
+          <li data-label="T" data-ru><span class="star-cell">В режиме «негласного» проекта разработать и внедрить функциональное мобильное решение к началу ремонта, используя минимальный бюджет.</span></li>
+          <li data-label="T" data-en><span class="star-cell">Build and deploy a functional mobile solution for the repair start in "unofficial project" mode, using minimal budget.</span></li>
+          <li data-label="A" data-ru>
+            <ul class="bullet-list">
+              <li>Изыскала возможность выделения средств из бюджета R&amp;D (100 000 руб./мес.) и привлекла внешнего мобильного разработчика — в 3–4 раза дешевле рыночных расценок.</li>
+              <li>Выстроила прямую коммуникацию между инженерами и разработчиком, взяв персональную ответственность за результат.</li>
+              <li>Организовала разработку по жёсткому графику релизов каждые 4 недели: 1-й мес. — база и справочники, 2-й — система идентификации, 3-й — контроль зон.</li>
+              <li>Лично проводила приёмочное тестирование каждого обновления на RFID-терминалах.</li>
+            </ul>
+          </li>
+          <li data-label="A" data-en>
+            <ul class="bullet-list">
+              <li>Found R&amp;D budget allocation (100k RUB/month) and hired an external mobile developer — 3–4× below market rates.</li>
+              <li>Built direct engineer-developer communication, taking personal responsibility for the result.</li>
+              <li>Organized development on a strict 4-week release schedule: month 1 — base &amp; references, month 2 — identification system, month 3 — zone control.</li>
+              <li>Personally conducted acceptance testing of each update on RFID terminals.</li>
+            </ul>
+          </li>
+          <li data-label="R" data-ru>
+            <ul class="bullet-list">
+              <li>К началу ремонтного цикла продукт был полностью готов и отработал без сбоев.</li>
+              <li>Успешный запуск вернул доверие руководства к мобильным разработкам и сделал продукт стратегически важным активом компании.</li>
+            </ul>
+          </li>
+          <li data-label="R" data-en>
+            <ul class="bullet-list">
+              <li>Product was fully ready by the repair cycle start and ran without failures.</li>
+              <li>The successful launch restored management confidence in mobile development and made the product a strategic company asset.</li>
+            </ul>
+          </li>
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="acc-item reveal" id="case-15">
+      <div class="acc-header" onclick="toggleCase('case-15')">
+        <div class="acc-num">15</div>
+        <div class="acc-title">
+          <span data-ru>Self-made интеграция 1С УНФ и Бухгалтерии</span>
+          <span data-en>Self-made 1C UNF and Accounting integration</span>
+        </div>
+        <div class="acc-metric-preview"><div class="acc-metric-val">−50%</div><div class="acc-metric-lbl" data-ru>время администр.</div><div class="acc-metric-lbl" data-en>admin time</div></div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+        <span class="acc-tag">Technical Excellence &amp; Data Integrity</span>
+        <ul class="star-list">
+          <li data-label="S" data-ru><span class="star-cell">В компании (лаборатория и производство) существовал двойной ввод данных: администратор вручную дублировал счета-фактуры и накладные из 1С УНФ в 1С Бухгалтерию. Это занимало 50% рабочего времени и приводило к многочисленным ошибкам. Первая попытка автоматизации внешними подрядчиками провалилась — синхронизация работала некорректно и была откачена.</span></li>
+          <li data-label="S" data-en><span class="star-cell">The company (lab + production) had double data entry: the administrator manually duplicated invoices and receipts from 1C UNF to 1C Accounting. This consumed 50% of working time and caused numerous errors. First contractor automation attempt failed — sync was incorrect and had to be rolled back.</span></li>
+          <li data-label="T" data-ru><span class="star-cell">Настроить стабильную бесшовную передачу данных между учётными системами, исключив двойной ввод и обеспечив чистоту данных.</span></li>
+          <li data-label="T" data-en><span class="star-cell">Set up stable seamless data transfer between accounting systems, eliminating double entry and ensuring data integrity.</span></li>
+                    <li data-label="A" data-ru>
+            <ul class="bullet-list">
+              <li>Самостоятельно проанализировала причины провала предыдущей интеграции.</li>
+              <li>Вручную проверила и «причесала» всю номенклатуру и реестр договоров.</li>
+              <li>Изучив документацию и технические гайды, самостоятельно настроила правила синхронизации между УНФ и Бухгалтерией, учитывая специфику учёта в лаборатории.</li>
+              <li>Провела повторную синхронизацию, проконтролировала корректность сопоставления объектов.</li>
+            </ul>
+          </li>
+
+                    <li data-label="A" data-en>
+            <ul class="bullet-list">
+              <li>Independently analyzed the root causes of the previous integration failure.</li>
+              <li>Manually reviewed and cleaned all nomenclature and contract registries.</li>
+              <li>Studied documentation and technical guides, then independently configured synchronization rules between UNF and Accounting, accounting for lab-specific accounting practices.</li>
+              <li>Performed re-synchronization and verified object-matching accuracy.</li>
+            </ul>
+          </li>
+
+                    <li data-label="R" data-ru>
+            <ul class="bullet-list">
+              <li>Полная ликвидация двойного ввода данных.</li>
+              <li>Экономия 50% рабочего времени административного менеджера, перенаправленного на приоритетные задачи.</li>
+              <li>Обеспечена 100% идентичность данных в управленческом и бухгалтерском учёте.</li>
+            </ul>
+          </li>
+
+                    <li data-label="R" data-en>
+            <ul class="bullet-list">
+              <li>Complete elimination of double data entry.</li>
+              <li>50% of the administrative manager's time freed up and redirected to priority tasks.</li>
+              <li>100% data consistency achieved across management and financial accounting.</li>
+            </ul>
+          </li>
+
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="acc-item reveal" id="case-16">
+      <div class="acc-header" onclick="toggleCase('case-16')">
+        <div class="acc-num">16</div>
+        <div class="acc-title">
+          <span data-ru>Ресурсное планирование и JTBD-исследования</span>
+          <span data-en>Resource planning and JTBD research</span>
+        </div>
+        <div class="acc-metric-preview"><div class="acc-metric-val">+2 нед.</div><div class="acc-metric-lbl" data-ru>горизонт прогноза</div><div class="acc-metric-lbl" data-en>forecast horizon</div></div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+        <span class="acc-tag">Technical Excellence &amp; Data Integrity</span>
+        <ul class="star-list">
+          <li data-label="S" data-ru><span class="star-cell">Система планирования не учитывала реальную сменность (режим 24/7). Прогноз кадрового дефицита был некорректным — графики сменности персонала существовали отдельно от производственных задач, создавая риски нехватки людей в критические моменты ремонта.</span></li>
+          <li data-label="S" data-en><span class="star-cell">The planning system didn't account for actual shift schedules (24/7 mode). Staffing deficit forecasts were inaccurate — personnel schedules existed separately from production tasks, creating shortage risks at critical repair moments.</span></li>
+          <li data-label="T" data-ru><span class="star-cell">Создать инструмент точного ресурсного планирования, обеспечивающий математическую достоверность прогнозов на весь период ремонтных работ.</span></li>
+          <li data-label="T" data-en><span class="star-cell">Build an accurate resource planning tool providing mathematically reliable forecasts for the entire repair period.</span></li>
+          <li data-label="A" data-ru>
+            <ul class="bullet-list">
+              <li>Разработала скрипты для JTBD-исследований, чтобы выявить функциональные требования начальников участков к системе распределения бригад.</li>
+              <li>Выступила внутренним заказчиком модуля «Расписание». Курировала работу бизнес-аналитика по проектированию логики сопоставления задач с графиками сменности.</li>
+              <li>Инициировала и проконтролировала обновление виджета с актуальным планом ресурсов. Проводила итоговый смоук-тест функционала.</li>
+              <li>Сформулировала концепцию дальнейшего развития: ИИ-помощник для автоматизации рационального распределения бригад по сменам.</li>
+            </ul>
+          </li>
+          <li data-label="A" data-en>
+            <ul class="bullet-list">
+              <li>Developed JTBD research scripts to identify section heads' functional requirements for the brigade assignment system.</li>
+              <li>Acted as internal product owner for the "Schedule" module. Supervised the business analyst's work on designing task-to-shift matching logic.</li>
+              <li>Initiated and oversaw the resource plan widget update. Conducted final smoke testing of the functionality.</li>
+              <li>Formulated the next development concept: an AI assistant for automated optimal brigade-shift assignment.</li>
+            </ul>
+          </li>
+          <li data-label="R" data-ru>
+            <ul class="bullet-list">
+              <li>Реализован инструмент, формирующий точный прогноз кадрового дефицита на весь период ремонта.</li>
+              <li>Руководство заказчика получило возможность заблаговременно видеть «узкие места» в кадровом обеспечении и принимать обоснованные управленческие решения.</li>
+            </ul>
+          </li>
+          <li data-label="R" data-en>
+            <ul class="bullet-list">
+              <li>Implemented a tool generating accurate staffing deficit forecasts for the entire repair period.</li>
+              <li>Management gained the ability to see staffing bottlenecks in advance and make informed decisions.</li>
+            </ul>
+          </li>
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="acc-item reveal" id="case-17">
+      <div class="acc-header" onclick="toggleCase('case-17')">
+        <div class="acc-num">17</div>
+        <div class="acc-title">
+          <span data-ru>Автоматизированный калькулятор КП и маржи</span>
+          <span data-en>Automated proposal and margin calculator</span>
+        </div>
+        <div class="acc-metric-preview"><div class="acc-metric-val">15 мин.</div><div class="acc-metric-lbl" data-ru>vs 3 дня</div><div class="acc-metric-lbl" data-en>vs 3 days</div></div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+        <span class="acc-tag">Technical Excellence &amp; Data Integrity</span>
+        <ul class="star-list">
+          <li data-label="S" data-ru><span class="star-cell">Процесс подготовки КП был хаотичным: менеджеры по продажам собирали данные на объектах несистемно, а расчёт себестоимости строился на экспертных оценках, приводя к финансовым ошибкам и затягиванию сроков.</span></li>
+          <li data-label="S" data-en><span class="star-cell">Proposal preparation was chaotic: sales managers collected client site data unsystematically, and costing was based on expert estimates — leading to financial errors and delays.</span></li>
+          <li data-label="T" data-ru><span class="star-cell">Стандартизировать сбор вводных данных и создать прозрачный механизм расчёта себестоимости и маржинальности проектов.</span></li>
+          <li data-label="T" data-en><span class="star-cell">Standardize input data collection and create a transparent project cost and margin calculation mechanism.</span></li>
+          <li data-label="A" data-ru>
+            <ul class="bullet-list">
+              <li>Спроектировала и внедрила унифицированный бриф для отдела продаж для структурированного сбора информации на площадке заказчика (тип и количество рабочих мест, площадь помещения и т.д.).</li>
+              <li>Организовала передачу данных из брифа инженерам для точного расчёта инфраструктурных потребностей.</li>
+              <li>Совместно с экономистом разработала расчётную таблицу: данные из брифа + технические расчёты → автоматический расчёт итоговой стоимости, налогов и маржи.</li>
+            </ul>
+          </li>
+          <li data-label="A" data-en>
+            <ul class="bullet-list">
+              <li>Designed and implemented a unified sales brief for structured client site data collection (workstation type and count, room area, etc.).</li>
+              <li>Set up the process for passing brief data to engineers for accurate infrastructure requirement calculations.</li>
+              <li>Co-developed a calculation table with the economist: brief data + engineering calculations → automatic total cost, tax, and margin calculation.</li>
+            </ul>
+          </li>
+          <li data-label="R" data-ru>
+            <ul class="bullet-list">
+              <li>Время подготовки сложного КП сократилось до 15 минут.</li>
+              <li>Качество входящей информации от продаж стало эталонным благодаря брифу.</li>
+              <li>Совместная расчётная модель обеспечила математическую точность и защиту маржинальности бизнеса.</li>
+            </ul>
+          </li>
+          <li data-label="R" data-en>
+            <ul class="bullet-list">
+              <li>Complex proposal prep time reduced to 15 minutes.</li>
+              <li>Sales input data quality became the benchmark thanks to the brief.</li>
+              <li>The joint calculation model ensured mathematical accuracy and margin protection.</li>
+            </ul>
+          </li>
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="acc-item reveal" id="case-18">
+      <div class="acc-header" onclick="toggleCase('case-18')">
+        <div class="acc-num">18</div>
+        <div class="acc-title">
+          <span data-ru>Спасение демонстрации перед комиссией (Workaround)</span>
+          <span data-en>Saving the demo before the commission (Workaround)</span>
+        </div>
+        <div class="acc-metric-preview"><div class="acc-metric-val">✓</div><div class="acc-metric-lbl" data-ru>проект спасён</div><div class="acc-metric-lbl" data-en>project saved</div></div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+        <span class="acc-tag">Crisis Management &amp; Decision Making</span>
+        <ul class="star-list">
+          <li data-label="S" data-ru><span class="star-cell">За день до официальной демонстрации системы произошёл технический сбой бэкенда в закрытом контуре. Функционал автоматического перевода задач в статус «В работе» при входе исполнителя в зону перестал срабатывать. Отмена презентации несла критические репутационные риски.</span></li>
+          <li data-label="S" data-en><span class="star-cell">The day before the official system demonstration, a backend failure occurred in the closed network. The automatic task status transition to "In progress" on zone entry stopped working. Canceling the presentation carried critical reputational risks.</span></li>
+          <li data-label="T" data-ru><span class="star-cell">В течение нескольких часов разработать и организовать стабильную имитацию работы системы для демонстрации в конференц-зале, обеспечив синхронизацию действий персонала на объекте с данными в интерфейсе.</span></li>
+          <li data-label="T" data-en><span class="star-cell">Within hours, design and execute a stable system operation simulation for the conference room demo, synchronizing on-site staff actions with interface data.</span></li>
+          <li data-label="A" data-ru>
+            <ul class="bullet-list">
+              <li>Спроектировала трёхстороннюю схему взаимодействия «Объект — Офис — Конференц-зал». Координировала инженера в машинном зале, чьи перемещения транслировались комиссии через видеонаблюдение.</li>
+              <li>При входе инженера в целевую зону он отправлял SMS-уведомление администратору БД в офис.</li>
+              <li>Администратор, контролируя перемещения по камерам и получая SMS, вручную корректировал статусы задач в базе данных в реальном времени.</li>
+              <li>Лично управляла ходом презентации, синхронизируя звонки инженеру с моментом переключения экранов, чтобы задержка обновления данных выглядела как штатный отклик системы.</li>
+            </ul>
+          </li>
+          <li data-label="A" data-en>
+            <ul class="bullet-list">
+              <li>Designed a three-way coordination scheme: "Facility — Office — Conference room". Coordinated the engineer in the machine room whose movements were broadcast to the commission via CCTV.</li>
+              <li>When the engineer entered the target zone, he sent an SMS to the DB admin in the office.</li>
+              <li>The admin, monitoring movements via cameras and receiving SMS confirmations, manually updated task statuses in the database in real time.</li>
+              <li>Personally managed the presentation, synchronizing engineer calls with screen switches so data update delays appeared as normal system responses.</li>
+            </ul>
+          </li>
+          <li data-label="R" data-ru>
+            <ul class="bullet-list">
+              <li>Демонстрация прошла успешно, комиссия зафиксировала корректную работу автоматизации.</li>
+              <li>Технический обход позволил избежать срыва сроков приёмки.</li>
+              <li>Сбой устранён в штатном режиме сразу после визита комиссии, подтвердив полную работоспособность функционала.</li>
+            </ul>
+          </li>
+          <li data-label="R" data-en>
+            <ul class="bullet-list">
+              <li>Demonstration successful — the commission confirmed correct automation operation.</li>
+              <li>The technical workaround prevented acceptance deadline failure.</li>
+              <li>The failure was resolved in normal mode immediately after the commission visit, confirming full feature functionality.</li>
+            </ul>
+          </li>
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="acc-item reveal" id="case-19">
+      <div class="acc-header" onclick="toggleCase('case-19')">
+        <div class="acc-num">19</div>
+        <div class="acc-title">
+          <span data-ru>Экспресс-прототипирование и «Demo-driven» продажи для нового сегмента</span>
+          <span data-en>Express prototyping and demo-driven sales for a new segment</span>
+        </div>
+        <div class="acc-metric-preview"><div class="acc-metric-val">24 ч.</div><div class="acc-metric-lbl" data-ru>до прототипа</div><div class="acc-metric-lbl" data-en>to prototype</div></div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+        <span class="acc-tag">Crisis Management &amp; Decision Making</span>
+        <ul class="star-list">
+          <li data-label="S" data-ru><span class="star-cell">Отдел продаж запросил демонстрацию продукта для строительного сегмента АЭС менее чем за 24 часа. Требовался функционал контроля ввоза грузов и трафика техники, который в системе на тот момент отсутствовал даже в виде прототипа.</span></li>
+          <li data-label="S" data-en><span class="star-cell">Sales requested a product demonstration for the nuclear plant construction segment in less than 24 hours. Required functionality for cargo import control and equipment traffic monitoring — which didn't exist in the system even as a prototype.</span></li>
+          <li data-label="T" data-ru><span class="star-cell">В кратчайшие сроки визуализировать возможности системы для нового рынка, используя существующую логику RFID-мониторинга персонала и инструментов.</span></li>
+          <li data-label="T" data-en><span class="star-cell">Rapidly visualize the system's capabilities for a new market using the existing RFID personnel and tool monitoring logic.</span></li>
+                    <li data-label="A" data-ru>
+            <ul class="bullet-list">
+              <li>За 10 минут пересмотрела архитектуру: заменила сущности «рабочий» → «самосвал/трактор», «инструменты» → «щебень/песок»</li>
+              <li>Развернула RFID-рамку и камеры, настроила карточки так, чтобы при проходе сотрудника с метками система регистрировала «въезд самосвала с 5 тоннами груза»</li>
+              <li>Честно обозначила границы прототипа перед заказчиком, сфокусировав на автоматизации журнала контролёра.</li>
+              <li>Выявив критический разрыв в коммуникации, внедрила обязательный Бриф для отдела продаж — без его заполнения команда более не принимала задачи на кастомные демо.</li>
+            </ul>
+          </li>
+
+                    <li data-label="A" data-en>
+            <ul class="bullet-list">
+              <li>In 10 minutes restructured the architecture: replaced "worker" → "dump truck/tractor", "tools" → "gravel/sand"</li>
+              <li>Deployed an RFID frame and cameras, configured cards so that when a person with tags walked through, the system registered "dump truck entry with 5 tons of cargo"</li>
+              <li>Honestly communicated prototype boundaries to the client, focusing on controller log automation.</li>
+              <li>After identifying a critical communication gap, implemented a mandatory Sales Brief — without it, the team no longer accepted custom demo requests.</li>
+            </ul>
+          </li>
+
+                    <li data-label="R" data-ru>
+            <ul class="bullet-list">
+              <li>Демонстрация прошла успешно, концепт автоматического журнала был принят заказчиком.</li>
+              <li>Внедрение брифа радикально повысило качество входящих запросов от отдела продаж и исключило работу команды «вслепую».</li>
+            </ul>
+          </li>
+
+                    <li data-label="R" data-en>
+            <ul class="bullet-list">
+              <li>The demonstration was successful, the automatic log concept was accepted by the client.</li>
+              <li>Implementing the brief radically improved the quality of incoming sales requests and eliminated the team working "blind".</li>
+            </ul>
+          </li>
+
+        </ul>
+      </div></div></div>
+    </div>
+
+    <div class="acc-item reveal" id="case-20">
+      <div class="acc-header" onclick="toggleCase('case-20')">
+        <div class="acc-num">20</div>
+        <div class="acc-title">
+          <span data-ru>Стабилизация команды после ухода Лид-разработчика</span>
+          <span data-en>Stabilizing the team after the Lead Developer walked out</span>
+        </div>
+        <div class="acc-metric-preview"><div class="acc-metric-val">0</div><div class="acc-metric-lbl" data-ru>уволившихся</div><div class="acc-metric-lbl" data-en>quits</div></div>
+        <div class="acc-chevron">▼</div>
+      </div>
+      <div class="acc-body"><div class="acc-inner"><div class="acc-content">
+        <span class="acc-tag">Crisis Management &amp; Decision Making</span>
+        <ul class="star-list">
+          <li data-label="S" data-ru><span class="star-cell">В разгар проекта лид разработки уволился «одним днём» без предупреждения и передачи дел, просто покинув все рабочие чаты. Команда осталась без технического руководства. Возникла прямая угроза массового ухода разработчиков вслед за лидером.</span></li>
+          <li data-label="S" data-en><span class="star-cell">Mid-project, the dev lead resigned "on the same day" — no notice, no handover, just left all work chats. The team was left without technical leadership. There was a direct threat of mass developer exodus following the lead.</span></li>
+          <li data-label="T" data-ru><span class="star-cell">В течение нескольких часов купировать панику, перехватить операционное управление и не допустить остановки процесса разработки.</span></li>
+          <li data-label="T" data-en><span class="star-cell">Within hours, contain the panic, take over operational management, and prevent development from stopping.</span></li>
+          <li data-label="A" data-ru>
+            <ul class="bullet-list">
+              <li>Немедленно собрала команду в «закрытом» составе. Честно признала факт ухода лида, сняла неопределённость и подтвердила, что компания продолжает проект и ценит каждого сотрудника.</li>
+              <li>Провела индивидуальные беседы с ключевыми разработчиками, чтобы выявить их опасения и подтвердить их значимость.</li>
+              <li>Оперативно перераспределила задачи внутри команды, назначив ответственных за текущие блоки кода. Организовала работу так, чтобы отсутствие лида не стало блокером.</li>
+            </ul>
+          </li>
+          <li data-label="A" data-en>
+            <ul class="bullet-list">
+              <li>Immediately gathered the team in a "closed" session. Honestly acknowledged the lead's departure, eliminated uncertainty, and confirmed the company continues the project and values every employee.</li>
+              <li>Conducted individual conversations with key developers to surface their concerns and confirm their importance.</li>
+              <li>Rapidly redistributed tasks within the team, assigning owners for current code blocks. Structured work so the absent lead wouldn't be a blocker.</li>
+            </ul>
+          </li>
+          <li data-label="R" data-ru>
+            <ul class="bullet-list">
+              <li>Ни один сотрудник не уволился вслед за лидом.</li>
+              <li>Разработка продолжилась без пауз, команда адаптировалась и стала более сплочённой и автономной.</li>
+            </ul>
+          </li>
+          <li data-label="R" data-en>
+            <ul class="bullet-list">
+              <li>Zero employees resigned following the lead.</li>
+              <li>Development continued without pauses — the team adapted and became more cohesive and autonomous.</li>
+            </ul>
+          </li>
+        </ul>
+      </div></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ VALUE ══ -->
+<section class="section" id="value">
+  <div class="section-inner">
+  <div class="section-header reveal">
+    
+    <h2 data-ru>Что я даю команде</h2>
+    <h2 data-en>What I bring to the team</h2>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="value-grid">
+    <div class="value-card reveal"><canvas class="comet-canvas"></canvas>
+      <div class="value-num">01</div>
+      <div>
+        <p class="value-title" data-ru>Кризис-менеджмент</p>
+        <p class="value-title" data-en>Crisis Management</p>
+        <p class="value-text" data-ru>Сохраняю хладнокровие и управляемость процессами в критических точках, превращая хаос и технические сбои в измеримый результат.</p>
+        <p class="value-text" data-en>I stay calm and keep processes under control at critical points, turning chaos and technical failures into measurable results.</p>
+      </div>
+    </div>
+    <div class="value-card reveal"><canvas class="comet-canvas"></canvas>
+      <div class="value-num">02</div>
+      <div>
+        <p class="value-title" data-ru>Бизнес-синхронизация</p>
+        <p class="value-title" data-en>Business Synchronization</p>
+        <p class="value-text" data-ru>Гармонизирую амбиции продаж с технической реальностью, обеспечивая прозрачную экономику и предсказуемую маржинальность проектов.</p>
+        <p class="value-text" data-en>I harmonize sales ambitions with technical reality, ensuring transparent economics and predictable project margins.</p>
+      </div>
+    </div>
+    <div class="value-card reveal"><canvas class="comet-canvas"></canvas>
+      <div class="value-num">03</div>
+      <div>
+        <p class="value-title" data-ru>Гибкое прототипирование</p>
+        <p class="value-title" data-en>Flexible Prototyping</p>
+        <p class="value-text" data-ru>Запускаю и проверяю новые продуктовые гипотезы с минимальными ресурсами, быстро подтверждая их жизнеспособность через работающие MVP.</p>
+        <p class="value-text" data-en>I launch and validate new product hypotheses with minimal resources, quickly confirming viability through working MVPs.</p>
+      </div>
+    </div>
+    <div class="value-card reveal"><canvas class="comet-canvas"></canvas>
+      <div class="value-num">04</div>
+      <div>
+        <p class="value-title" data-ru>Продуктовая адаптация</p>
+        <p class="value-title" data-en>Product Adaptation</p>
+        <p class="value-text" data-ru>Гарантирую успешное внедрение сложных систем в консервативную среду, адаптируя технологии под реальные привычки и «боли» конечных пользователей.</p>
+        <p class="value-text" data-en>I guarantee successful implementation of complex systems in conservative environments, adapting technology to real habits and pain points of end users.</p>
+      </div>
+    </div>
+    <div class="value-card reveal"><canvas class="comet-canvas"></canvas>
+      <div class="value-num">05</div>
+      <div>
+        <p class="value-title" data-ru>Командная стабильность</p>
+        <p class="value-title" data-en>Team Stability</p>
+        <p class="value-text" data-ru>Выступаю гарантом психологической безопасности и преемственности, защищая команду от внешней турбулентности для стабильного выполнения Roadmap.</p>
+        <p class="value-text" data-en>I serve as a guarantor of psychological safety and continuity, protecting the team from external turbulence for stable Roadmap execution.</p>
+      </div>
+    </div>
+    <div class="value-card reveal"><canvas class="comet-canvas"></canvas>
+      <div class="value-num">06</div>
+      <div>
+        <p class="value-title" data-ru>Операционная прозрачность</p>
+        <p class="value-title" data-en>Operational Transparency</p>
+        <p class="value-text" data-ru>Выстраиваю экосистему управления на основе данных, исключая информационный вакуум и ошибки ручного ввода в процессах разработки и производства.</p>
+        <p class="value-text" data-en>I build a data-driven management ecosystem, eliminating information vacuums and manual entry errors in development and production processes.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <div class="footer-role" data-ru>Product Manager / Product Owner</div>
+      <div class="footer-role" data-en>Product Manager / Product Owner</div>
+      <div class="footer-name" data-ru>Маргарита Футикова</div>
+      <div class="footer-name" data-en>Margarita Futikova</div>
+    </div>
+
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/mfutikova/" class="footer-link" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://t.me/mfutikova" class="footer-link" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        Telegram
+      </a>
+      <a href="mailto:mfutikova@gmail.com?subject=proposal%20for%20cooperation" class="footer-link">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        mfutikova@gmail.com
+      </a>
+      <span class="footer-link">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        <span data-ru>Израиль</span>
+        <span data-en>Israel</span>
+      </span>
+    </div>
+
+    <div class="footer-copy" data-ru>© 2026 Маргарита Футикова — Все права защищены</div>
+    <div class="footer-copy" data-en>© 2026 Margarita Futikova — All rights reserved</div>
+  </div>
+</footer>
+
+<!-- ══ SCROLL FAB ══ -->
+<div class="scroll-fab">
+  <button class="scroll-btn" id="fab-up" onclick="window.scrollBy({top:-window.innerHeight*0.8,behavior:'smooth'})" title="Вверх" style="display:none;">
+    <svg viewBox="0 0 24 24"><path d="M7 14l5-5 5 5H7z"/></svg>
+  </button>
+  <button class="scroll-btn" id="fab-down" onclick="window.scrollBy({top:window.innerHeight*0.8,behavior:'smooth'})" title="Вниз">
+    <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5H7z"/></svg>
+  </button>
+</div>
+
+<script>
+// ── LANGUAGE TOGGLE ──
+function toggleLang() {
+  const html = document.documentElement;
+  const isRu = html.getAttribute('data-lang') === 'ru';
+  const newLang = isRu ? 'en' : 'ru';
+  html.setAttribute('data-lang', newLang);
+  document.getElementById('lang-toggle').textContent = isRu ? 'RU' : 'EN';
+  document.getElementById('mobile-lang-btn').textContent = isRu ? 'RU' : 'EN';
+}
+
+// ── MOBILE MENU ──
+function toggleMobileMenu() {
+  document.getElementById('mobile-nav').classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('mobile-nav').classList.remove('open');
+}
+
+// ── NAV ACTIVE ──
+const allSections = document.querySelectorAll('section[id], footer[id]');
+const navAnchors = document.querySelectorAll('.header-nav li a');
+
+function updateNav() {
+  let current = '';
+  allSections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  navAnchors.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+}
+
+// ── FAB UP/DOWN VISIBILITY ──
+const fabUp   = document.getElementById('fab-up');
+const fabDown = document.getElementById('fab-down');
+
+function updateFab() {
+  const atTop    = window.scrollY < 80;
+  const atBottom = window.scrollY + window.innerHeight >= document.body.scrollHeight - 80;
+  fabUp.style.display   = atTop    ? 'none' : 'flex';
+  fabDown.style.display = atBottom ? 'none' : 'flex';
+}
+
+window.addEventListener('scroll', () => { updateNav(); updateFab(); }, { passive: true });
+updateFab();
+
+// ── SCROLL REVEAL ──
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 40);
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.05 });
+reveals.forEach(r => revealObserver.observe(r));
+
+// ── ACCORDION ──
+function toggleCase(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function openCase(id) {
+  const item = document.getElementById(id);
+  if (!item) return;
+  item.classList.add('open');
+  setTimeout(() => {
+    const top = item.getBoundingClientRect().top + window.scrollY - 90;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }, 60);
+}
+
+// ── FIT HERO H1 TO FULL WIDTH ──
+function fitHeroTitle() {
+  const h1s = document.querySelectorAll('.hero h1');
+  h1s.forEach(h1 => {
+    if (window.getComputedStyle(h1).display === 'none') return;
+    // reset first
+    h1.style.fontSize = '';
+    const container = h1.parentElement;
+    const maxWidth = container.clientWidth;
+    if (!maxWidth) return;
+    // binary search for best font size
+    let lo = 16, hi = 200;
+    // we measure only the first line (before <br>)
+    // so clone a single-line span with first-line text
+    const text = h1.childNodes[0].textContent.trim(); // text before <br>
+    const probe = document.createElement('span');
+    probe.style.cssText = [
+      'position:absolute','visibility:hidden','white-space:nowrap',
+      'font-family:' + window.getComputedStyle(h1).fontFamily,
+      'font-weight:700','letter-spacing:-0.02em','line-height:1.05'
+    ].join(';');
+    probe.textContent = text;
+    document.body.appendChild(probe);
+    for (let i = 0; i < 20; i++) {
+      const mid = (lo + hi) / 2;
+      probe.style.fontSize = mid + 'px';
+      if (probe.offsetWidth < maxWidth) lo = mid;
+      else hi = mid;
+    }
+    document.body.removeChild(probe);
+    h1.style.fontSize = Math.floor(lo) + 'px';
+  });
+}
+
+fitHeroTitle();
+window.addEventListener('resize', fitHeroTitle);
+document.querySelectorAll('.hero-card').forEach(card => {
+  card.addEventListener('mouseenter', () => {
+    card.style.setProperty('--mx', '-200px');
+    card.style.setProperty('--my', '-200px');
+    card.querySelector
+    // show glow
+    card.style.setProperty('opacity-glow', '1');
+    card.classList.add('cursor-active');
+  });
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    card.style.setProperty('--mx', x + 'px');
+    card.style.setProperty('--my', y + 'px');
+    card.style.setProperty('--glow-op', '1');
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.setProperty('--mx', '-200px');
+    card.style.setProperty('--my', '-200px');
+    card.style.setProperty('--glow-op', '0');
+  });
+});
+
+// ── COMET BORDER ANIMATION on value-card hover ──
+(function() {
+  const RADIUS = 12;
+  const TAIL   = 22;
+  const SPEED  = 200;
+  const COLOR  = '#6366f1';
+
+  function buildPath(w, h, r) {
+    const points = [];
+    const addLine = (x0,y0,x1,y1) => {
+      const n = Math.max(2, Math.ceil(Math.hypot(x1-x0,y1-y0)/2));
+      for(let i=0;i<n;i++){const t=i/n;points.push({x:x0+t*(x1-x0),y:y0+t*(y1-y0)});}
+    };
+    const addArc = (cx,cy,sa,ea) => {
+      const n = Math.max(4, Math.ceil(r*Math.abs(ea-sa)/2));
+      for(let i=0;i<n;i++){const a=sa+(ea-sa)*i/n;points.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a)});}
+    };
+    addLine(r,0,w-r,0);
+    addArc(w-r,r,-Math.PI/2,0);
+    addLine(w,r,w,h-r);
+    addArc(w-r,h-r,0,Math.PI/2);
+    addLine(w-r,h,r,h);
+    addArc(r,h-r,Math.PI/2,Math.PI);
+    addLine(0,h-r,0,r);
+    addArc(r,r,Math.PI,3*Math.PI/2);
+    return points;
+  }
+
+  function perimLen(pts) {
+    let l=0;
+    for(let i=0;i<pts.length;i++){const n=(i+1)%pts.length;l+=Math.hypot(pts[n].x-pts[i].x,pts[n].y-pts[i].y);}
+    return l;
+  }
+
+  function ptAt(pts,d,perim) {
+    d=((d%perim)+perim)%perim;
+    let acc=0;
+    for(let i=0;i<pts.length;i++){
+      const n=(i+1)%pts.length;
+      const seg=Math.hypot(pts[n].x-pts[i].x,pts[n].y-pts[i].y);
+      if(acc+seg>=d){const t=(d-acc)/seg;return{x:pts[i].x+t*(pts[n].x-pts[i].x),y:pts[i].y+t*(pts[n].y-pts[i].y)};}
+      acc+=seg;
+    }
+    return pts[0];
+  }
+
+  document.querySelectorAll('.value-card').forEach(card => {
+    const canvas = card.querySelector('.comet-canvas');
+    if(!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let hovering=false, rafId=null, dist=0, lastTs=null, pts=null, perim=0;
+
+    function resize(){
+      const r=card.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+      canvas.width=r.width*dpr; canvas.height=r.height*dpr;
+      canvas.style.width=r.width+'px'; canvas.style.height=r.height+'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      pts=buildPath(r.width,r.height,RADIUS);
+      perim=perimLen(pts);
+    }
+
+    function frame(ts){
+      if(!hovering){rafId=null;return;}
+      if(!lastTs) lastTs=ts;
+      const dt=(ts-lastTs)/1000; lastTs=ts;
+      dist=(dist+SPEED*dt)%perim;
+      const r=card.getBoundingClientRect();
+      ctx.clearRect(0,0,r.width,r.height);
+      // tail
+      const steps=24;
+      for(let i=0;i<steps;i++){
+        const t=i/steps, alpha=t*0.75;
+        const d1=dist-TAIL*(1-t);
+        const d2=dist-TAIL*(1-(i+1)/steps);
+        const p1=ptAt(pts,d1,perim), p2=ptAt(pts,d2,perim);
+        ctx.beginPath(); ctx.moveTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y);
+        ctx.strokeStyle=`rgba(99,102,241,${alpha})`;
+        ctx.lineWidth=1+t*2; ctx.lineCap='round'; ctx.stroke();
+      }
+      // head
+      const h=ptAt(pts,dist,perim);
+      ctx.save();
+      ctx.shadowColor=COLOR; ctx.shadowBlur=10;
+      ctx.beginPath(); ctx.arc(h.x,h.y,2.5,0,Math.PI*2);
+      ctx.fillStyle=COLOR; ctx.fill();
+      ctx.restore();
+      rafId=requestAnimationFrame(frame);
+    }
+
+    card.addEventListener('mouseenter',()=>{
+      hovering=true; lastTs=null; resize();
+      if(!rafId) rafId=requestAnimationFrame(frame);
+    });
+    card.addEventListener('mouseleave',()=>{
+      hovering=false;
+      const r=card.getBoundingClientRect();
+      ctx.clearRect(0,0,r.width,r.height);
+    });
+  });
+})();
+</script>
+</body>
+</html>
